@@ -1,0 +1,73 @@
+{
+  "about": "TEMPLATE — copy this file to goldset.json and replace the examples with 8 questions about YOUR my_kb/ documents: 6 with answerable=true and 2 with answerable=false. The notebook warns you if an evidence phrase is not in your documents word-for-word.",
+  "kb_files": [
+    "ArduPilot SiK Telemetry Radio.rtf",
+    "MAVLink 2 - Protocol Structures and Features.rtf",
+    "MAVLink Message Signing - Authentication.rtf",
+    "MAVLink Security Hardening.rtf"],
+  "how_to_fill_this_in": {
+    "qid": "Q1 .. Q8",
+    "question": "how someone would really ask it, not a keyword search",
+    "source": "which my_kb file answers it (null for the 2 unanswerable ones)",
+    "evidence": "one short phrase copied WORD-FOR-WORD from that file. Keep it under ~80 characters and on one line, or a small chunk size will cut it in half. Leave empty for unanswerable questions.",
+    "answerable": "true for 6 questions, false for 2"
+  },
+  "questions": [
+    {
+      "qid": "Q1",
+      "question": "What security feature does MAVLink 2 use to verify that messages are from trusted systems?",
+      "source": "02_mavlink_protocols.md",
+      "evidence": ["Packet Signing - Authenticate that messages were sent by trusted systems"],
+      "answerable": true
+    },
+    {
+      "qid": "Q2",
+      "question": "How many additional bytes are appended to a signed MAVLink 2 packet?",
+      "source": "02_mavlink_protocols.md",
+      "evidence": ["an additional 13 bytes of “signature” data appended to the packet."],
+      "answerable": true
+    },
+    {
+      "qid": "Q3",
+      "question": "Under what condition related to timestamps should a signed MAVLink packet be discarded?",
+      "source": "03_message_signing.md",
+      "evidence": ["Timestamp is older than the previous packet from the same logical stream"],
+      "answerable": true
+    },
+    {
+      "qid": "Q4",
+      "question": "What security protections does MAVLink message signing provide, and what protection does it lack?",
+      "source": "04_security_hardening.md",
+      "evidence": ["Message signing provides authentication and integrity, but messages are sent in plaintext."],
+      "answerable": true
+    },
+    {
+      "qid": "Q5",
+      "question": "What security measures are recommended to prevent unauthorized access to MAVLink network interfaces?",
+      "source": "04_security_hardening.md",
+      "evidence": ["Do not expose MAVLink UDP/TCP ports to untrusted networks or the internet."],
+      "answerable": true
+    },
+    {
+      "qid": "Q6",
+      "question": "What spread-spectrum technique is supported by SiK telemetry radios?",
+      "source": "01_sik_telemetry.md",
+      "evidence": ["Frequency hopping spread spectrum (FHSS)"],
+      "answerable": true
+    },
+    {
+      "qid": "Q7",
+      "question": "What is the average lifespan of a bottlenose dolphin?",
+      "source": null,
+      "evidence": [],
+      "answerable": false
+    },
+    {
+      "qid": "Q8",
+      "question": "What AES-256 encryption key is used by DJI's O4 transmission system?",
+      "source": null,
+      "evidence": [],
+      "answerable": false
+    }
+  ]
+}

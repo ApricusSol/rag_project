@@ -1,0 +1,3 @@
+## Drone/UAV Communications Security - Retrieval-Augemented Generation
+
+This project develops and evaluates a Retrieval-Augemented Generation (RAG) pipeline using publicly available technical documentation about drone and unmanned aerial vehicle (UAV) communications security. The knowledge base covers MAVLink 2 protocol features, message authentication, security hardening, and ArduPilot SiK telemtry radios. The system uses the all-MiniLM-L6-v2 embedding model and ChromaDB to retrieve supporting evidence from locally stored documents. Experiments evaluate how chunk size, retrieval depth, and cosine distance thresholds affect evidence retrieval and appropriate refusals.

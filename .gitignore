@@ -1,0 +1,21 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Jupyter temp files
+.ipynb_checkpoints/
+
+# environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Local Caches
+.cache/
