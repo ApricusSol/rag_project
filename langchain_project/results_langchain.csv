@@ -1,0 +1,24 @@
+chunk_size,chunk_overlap,k,threshold,found,refused,found_rate,refusal_rate,configuration,cosine_distance_equivalent,distance_metric,splitter
+900,150,3,0.1,4,1,0.6666666666666666,0.5,Preliminary threshold sweep,,l2 (verify earlier collection),
+900,150,3,0.2,4,1,0.6666666666666666,0.5,Preliminary threshold sweep,,l2 (verify earlier collection),
+900,150,3,0.3,4,2,0.6666666666666666,1.0,Preliminary threshold sweep,,l2 (verify earlier collection),
+900,150,3,0.4,3,2,0.5,1.0,Preliminary threshold sweep,,l2 (verify earlier collection),
+900,150,3,0.5,3,2,0.5,1.0,Preliminary threshold sweep,,l2 (verify earlier collection),
+900,150,3,0.6,2,2,0.3333333333333333,1.0,Preliminary threshold sweep,,l2 (verify earlier collection),
+600,100,4,0.25,4,1,0.6666666666666666,0.5,Original baseline settings,0.75,cosine,
+600,100,6,0.46,5,2,0.8333333333333334,1.0,Original optimized settings,0.54,cosine,
+600,100,6,0.4,6,1,1.0,0.5,Threshold sweep,0.6,cosine,
+600,100,6,0.45,5,2,0.8333333333333334,1.0,Threshold sweep,0.55,cosine,
+600,100,6,0.455,5,2,0.8333333333333334,1.0,Threshold sweep,0.545,cosine,
+600,100,6,0.46,5,2,0.8333333333333334,1.0,Threshold sweep,0.54,cosine,
+600,100,6,0.47,5,2,0.8333333333333334,1.0,Threshold sweep,0.53,cosine,
+600,100,6,0.48,5,2,0.8333333333333334,1.0,Threshold sweep,0.52,cosine,
+600,100,6,0.5,5,2,0.8333333333333334,1.0,Threshold sweep,0.5,cosine,
+600,100,6,0.3,6,1,1.0,0.5,Recursive splitter experiment,,cosine,RecursiveCharacterTextSplitter
+600,100,6,0.35,6,1,1.0,0.5,Recursive splitter experiment,,cosine,RecursiveCharacterTextSplitter
+600,100,6,0.4,6,1,1.0,0.5,Recursive splitter experiment,,cosine,RecursiveCharacterTextSplitter
+600,100,6,0.42,6,1,1.0,0.5,Recursive splitter experiment,,cosine,RecursiveCharacterTextSplitter
+600,100,6,0.44,6,1,1.0,0.5,Recursive splitter experiment,,cosine,RecursiveCharacterTextSplitter
+600,100,6,0.45,6,1,1.0,0.5,Recursive splitter experiment,,cosine,RecursiveCharacterTextSplitter
+600,100,6,0.46,6,2,1.0,1.0,Recursive splitter experiment,,cosine,RecursiveCharacterTextSplitter
+600,100,6,0.46,6,2,1.0,1.0,Final optimized LangChain,,cosine,RecursiveCharacterTextSplitter
