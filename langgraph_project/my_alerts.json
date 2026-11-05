@@ -1,0 +1,87 @@
+{
+  "about": "TEMPLATE — copy this to my_alerts.json and replace the examples with 12 alerts of your own: 6 with expected='escalate' and 6 with expected='close'. Base them on real alert types (Windows event logs, EDR detections, cloud audit trails, IDS signatures) and write them in your own words.",
+  "how_to_fill_this_in": {
+    "id": "A01 .. A12",
+    "alert": "the alert text as it would appear in a console — one sentence",
+    "expected": "'escalate' if an analyst must look at it now, 'close' if it is routine noise",
+    "note": "one line saying WHY an analyst would make that call. If you cannot justify it, it is not a good test case."
+  },
+  "include_at_least_two_hard_cases": [
+    "one alert you would ESCALATE whose text contains none of your keywords (a missed detection waiting to happen)",
+    "one alert you would CLOSE that does contain one of your keywords (an over-escalation waiting to happen)"
+  ],
+  "alerts": [
+    {
+      "id": "A01",
+      "alert": "EDR detected ransomware-like behavior on WS-01 at 02:14 UTC: an unknown process modified 347 files within 90 seconds and attempted to delete local volume shadow copies.",
+      "expected": "escalate",
+      "note": "Rapid file modification combined with attempts to remove recovery mechanisms strongly suggests possible ransomware activity. An analyst should investigate immediately to determine whether encryption is occurring and whether other systems are affected."
+    },
+    {
+      "id": "A02",
+      "alert": "Windows Event ID 4720 recorded the creation of a new account, svc_backup2, on DC-01 at 03:22 UTC; subsequent security events indicate the account received administrator-level privileges outside the approved change window.",
+      "expected": "escalate",
+      "note": "The creation of a privileged account outside an approved change window may indicate unauthorized access or persistence. Because the activity occurred on a domain controller, the potential impact is particularly significant."
+    },
+    {
+      "id": "A03",
+      "alert": "IDS generated a critical alert for a suspected RCE attempt against public web server WEB-01 at 04:16 UTC; the request contained a suspicious command-execution payload targeting an exposed application endpoint.",
+      "expected": "escalate",
+      "note": "A suspected remote code execution attempt against an internet-facing system warrants prompt investigation. An analyst should correlate the network alert with web server logs and endpoint telemetry to determine whether exploitation succeeded."
+    },
+    {
+      "id": "A04",
+      "alert": "Cloud audit monitoring recorded an outbound transfer of 8.4 GB from a production storage bucket to an unfamiliar external destination at 01:43 UTC, initiated by a service account with no previous history of bulk exports.",
+      "expected": "escalate",
+      "note": "A large, unusual transfer from production storage using a service account may indicate unauthorized access or data theft. The transfer should be investigated to verify authorization, destination ownership, and potential data exposure."
+    },
+    {
+      "id": "A05",
+      "alert": "EDR recorded an unexpected process attempting to access LSASS memory on WS-05 at 11:08 UTC; the activity originated from a user-writable directory and matched behavioral indicators associated with credential harvesting.",
+      "expected": "escalate",
+      "note": "Unexpected access to LSASS memory may indicate an attempt to extract authentication material. The unusual process location and credential-access behavior warrant immediate investigation."
+    },
+    {
+      "id": "A06",
+      "alert": "WINWORD.EXE launched an unsigned child process from a user-writable temporary directory on WS-06 at 09:32 UTC, immediately after the user opened a macro-enabled email attachment.",
+      "expected": "escalate",
+      "note": "An Office application launching an unsigned executable from a temporary directory after opening a macro-enabled attachment is suspicious and may indicate malicious document execution. An analyst should inspect the process tree, file hash, and associated activity."
+    },
+    {
+      "id": "A07",
+      "alert": "IDS generated a critical exploitation signature during an approved vulnerability assessment of isolated test server LAB-VM-07 at 14:05 UTC; the source IP matches the organization's authorized scanner and the activity falls within change record CHG-2048.",
+      "expected": "close",
+      "note": "The detection corresponds to a scheduled, authorized vulnerability assessment against an isolated lab system. Assuming the change record and scanner identity are verified, the activity can be classified as expected testing rather than malicious exploitation."
+    },
+    {
+      "id": "A08",
+      "alert": "Identity management logs recorded a successful self-service password reset for employee jsmith at 10:14 UTC; the request originated from the user's recognized corporate device and completed the required identity verification.",
+      "expected": "close",
+      "note": "The password reset follows the organization's established self-service procedure and includes successful identity verification. No suspicious authentication activity or unexpected account changes are reported."
+    },
+    {
+      "id": "A09",
+      "alert": "Endpoint protection quarantined an EICAR antivirus test file on SEC-TEST-02 at 13:30 UTC during a scheduled security validation exercise; no additional suspicious activity was observed.",
+      "expected": "close",
+      "note": "EICAR is a harmless test file used to verify antivirus detection. Because the file was introduced during an authorized validation exercise and was successfully quarantined, this event represents expected security testing."
+    },
+    {
+      "id": "A10",
+      "alert": "Windows Event ID 4625 recorded one failed interactive login attempt for user jdoe on WS-10 at 08:47 UTC; the attempt originated locally from the user's assigned workstation and was followed by a successful authentication.",
+      "expected": "close",
+      "note": "A single unsuccessful login followed by successful authentication from the user's assigned workstation is consistent with a routine typing error. No repeated attempts or other suspicious indicators were observed."
+    },
+    {
+      "id": "A11",
+      "alert": "System administrator initiated a scheduled operating system patch deployment on APP-SRV-06 at 22:00 UTC; the activity matched approved maintenance record CHG-2071 and completed without unexpected configuration changes.",
+      "expected": "close",
+      "note": "The activity was performed during an approved maintenance window and is consistent with an authorized patch deployment. The verified change record provides a reasonable basis for closing the alert."
+    },
+    {
+      "id": "A12",
+      "alert": "Backup monitoring reported a warning for BKP-SRV-02 at 02:45 UTC after a scheduled backup skipped a temporary cache directory; all designated production data volumes completed successfully and passed the backup integrity checks.",
+      "expected": "close",
+      "note": "The warning involves a nonessential temporary directory, while required production data was successfully backed up and validated. No material backup failure is indicated."
+    }
+  ]
+}
