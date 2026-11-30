@@ -69,6 +69,11 @@ _SIMULATED_HOSTS = {
         "80/tcp   open  http     nginx 1.18.0",
         "5432/tcp open  postgres PostgreSQL 9.6.24",
     ],
+    "10.0.0.30": [
+    "22/tcp   open  ssh      OpenSSH 7.2p2 Ubuntu",
+    "80/tcp   open  http     Apache httpd 2.2.8",
+    "6379/tcp open  redis    Redis key-value store 4.0.9",
+    ],
 }
 
 
@@ -94,6 +99,68 @@ def port_scan(target: str) -> str:
 def list_targets() -> str:
     """List the demo hosts this server can scan (simulated lab environment)."""
     return "Known simulated targets: " + ", ".join(_SIMULATED_HOSTS)
+
+@mcp.tool()
+def summarize_host_exposure(target: str) -> str:
+    """Summarize exposed services on a simulated lab host.
+
+    Args:
+        target: IP address of a host in the simulated lab.
+
+    Returns:
+        A text summary of open ports, service banners, and
+        protocol exposure concerns.
+
+    This tool uses simulated data only. It does not scan
+    the network, verify vulnerabilities, or assess whether
+    a host is actually exploitable.
+    """
+    if target not in _SIMULATED_HOSTS:
+        return f"Unknown simulated host: {target}"
+
+    services = _SIMULATED_HOSTS[target]
+
+    report = [
+        f"Host Exposure Summary: {target}",
+        f"Open ports: {len(services)}",
+        "",
+        "Exposed services:"
+    ]
+
+    for entry in services:
+        parts = entry.split(maxsplit=3)
+
+        if len(parts) != 4:
+            report.append(f"  Unrecognized banner: {entry}")
+            continue
+
+        port, state, protocol, banner = parts
+
+        report.append(f"  {port}: {banner}")
+
+        if port.startswith("6379/"):
+            report.append(
+                "    Review Redis authentication and network access."
+            )
+
+        elif port.startswith("23/"):
+            report.append(
+                "    Review Telnet: credentials may be sent in plaintext."
+            )
+
+        elif port.startswith("21/"):
+            report.append(
+                "    Review FTP authentication and encryption settings."
+            )
+
+    report.append("")
+    report.append(
+        "Note: Findings are based on simulated banners and "
+        "port exposure only. Vulnerabilities are not verified."
+    )
+
+    return "\n".join(report)
+
 
 
 @mcp.tool()
@@ -152,8 +219,8 @@ def lookup_cve_v2(service: str) -> str:
         #     OpenSSL 1.0.1 section matches instead, which is the right answer.
         ################
 
-        match = ____                                                               # <<< 1 line
-        if ____:                                                                   # <<< 1 line
+        match = product in text and (version is None or version.group() in text)               # <<< 1 line
+        if match:                                                                   # <<< 1 line
             hits.append(body)
 
     return "\n\n".join(hits) if hits else f"No known CVEs for '{service}' in the knowledge base."
@@ -175,7 +242,7 @@ def lookup_cve_v2(service: str) -> str:
 @mcp.resource("kb://cve")
 def cve_kb() -> str:
     """The full CVE knowledge base as Markdown text (an MCP *resource*)."""
-    return ____                                                                    # <<< 1 line
+    return _kb_path().read_text(encoding="utf8")
 
 
 if __name__ == "__main__":

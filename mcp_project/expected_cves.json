@@ -61,6 +61,22 @@
       "service": "PostgreSQL 9.6.24",
       "expected": null,
       "note": "a true blind spot: the KB has no PostgreSQL entry"
+    },
+    {
+      "host": "10.0.0.30",
+      "service": "OpenSSH 7.2p2 Ubuntu",
+      "expected": "OpenSSH 7.2p2"
+    },
+    {
+      "host": "10.0.0.30",
+      "service": "Apache httpd 2.2.8",
+      "expected": null,
+      "must_not": ["Apache httpd 2.4.49"]
+    },
+    {
+      "host": "10.0.0.30",
+      "service": "Redis key-value store 4.0.9",
+      "expected": "Redis 4.0"
     }
   ]
 }

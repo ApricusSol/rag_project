@@ -4,7 +4,7 @@ The vsftpd 2.3.4 FTP server (commonly seen on port 21) shipped with a malicious 
 # OpenSSH 7.2p2
 OpenSSH versions before 7.7 (including the 7.2 series often seen on port 22) are affected by a username enumeration weakness, CVE-2018-15473. By measuring response timing differences to malformed authentication requests, an attacker can determine which usernames exist on the system, aiding password-guessing and spear-phishing. Severity: medium. Remediation: upgrade OpenSSH to 7.7 or later, enforce key-based authentication, and rate-limit authentication attempts with fail2ban.
 
-# Apache httpd 2.4.49
+# Apache httpd
 Apache HTTP Server 2.4.49 (port 80/443) contains a path-traversal flaw, CVE-2021-41773. A crafted URL using encoded "../" sequences can read files outside the document root, and when mod_cgi is enabled it escalates to remote code execution. Severity: critical. Remediation: upgrade to Apache 2.4.51 or later, disable directory aliasing you do not need, and ensure "require all denied" is set on the filesystem root.
 
 # Apache Log4j 2.14
@@ -33,3 +33,9 @@ Web servers running php-cgi (ports 80/443) are vulnerable to CVE-2012-1823, an a
 
 # Telnet service
 A telnet service (port 23) transmits all data, including usernames and passwords, in cleartext with no encryption. Anyone able to observe the traffic can capture credentials, and telnet is frequently left enabled with default credentials on routers, switches, and IoT devices. Severity: high. Remediation: disable telnet entirely and replace it with SSH; if a serial-console fallback is required, isolate it on a dedicated management network.
+
+# nginx 1.18.0
+nginx 1.18.0 is affected by CVE-2021-23017, a DNS resolver vulnerability that can cause memory corruption when an attacker successfully forges a malicious DNS response. Under vulnerable configurations, this may crash an nginx worker process or potentially allow arbitrary code execution. The vulnerability affects nginx versions 0.6.18 through 1.20.0 when the resolver directive is enabled. Severity: high. Remediation: upgrade to a patched release (1.20.1 or 1.21.0 and later), review DNS resolver configurations, and apply vendor security updates. Common ports: 80/443.
+
+# PostgreSQL 9.6.24
+PostgreSQL 9.6.24 is an end-of-life relational database version, commonly running on port 5432, that no longer receives security updates. A relevant concern is CVE-2022-2625, an extension-management vulnerability that can allow a low-privileged attacker to replace database objects and potentially execute code with another user's privileges, including those of a database administrator. The vulnerability requires specific permissions and administrator actions. PostgreSQL 9.6 was already unsupported when this vulnerability was disclosed, so the vendor did not release a fix for that branch; applicability to a particular 9.6.24 installation requires further verification. Severity: high (CVE-2022-2625 has a CVSS 3.0 score of 7.1). Remediation: migrate to a supported PostgreSQL release, restrict database access, review extension-management permissions, and prevent unnecessary external exposure of port 5432.
