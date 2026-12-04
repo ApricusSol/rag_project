@@ -1,0 +1,10 @@
+name: service-evidence-lab
+services:
+  demo:
+    image: busybox:1.37
+    command: ["httpd", "-f", "-p", "8080"]
+    network_mode: none
+    user: "0:0"
+    read_only: false
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
