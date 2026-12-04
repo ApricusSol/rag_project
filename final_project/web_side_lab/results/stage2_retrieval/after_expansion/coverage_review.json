@@ -1,0 +1,34 @@
+[
+    {
+        "finding_id": "F01",
+        "expected_kb_id": "KB07",
+        "status": "grounded",
+        "score": 0.6444363921230527,
+        "disposition": "configuration_observation",
+        "reason": "Direct cleartext HTTP guidance with context-specific severity and limitations."
+    },
+    {
+        "finding_id": "F02",
+        "expected_kb_id": "KB02",
+        "status": "grounded",
+        "score": 0.6946314894006512,
+        "disposition": "configuration_observation",
+        "reason": "Direct CSP guidance without claiming confirmed XSS."
+    },
+    {
+        "finding_id": "F03",
+        "expected_kb_id": "KB11",
+        "status": "grounded",
+        "score": 0.7536407603860218,
+        "disposition": "configuration_observation",
+        "reason": "New Referrer-Policy guidance addresses the original gap."
+    },
+    {
+        "finding_id": "F04",
+        "expected_kb_id": "KB01",
+        "status": "grounded",
+        "score": 0.5114817855627275,
+        "disposition": "contextual_not_applicable",
+        "reason": "HSTS guidance supports a contextual not-applicable assessment for HTTP accessed through an IP address."
+    }
+]

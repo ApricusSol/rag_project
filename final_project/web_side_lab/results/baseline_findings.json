@@ -1,0 +1,22 @@
+[
+    {
+        "finding_id": "F01",
+        "observation": "The application returned a successful response over cleartext HTTP on the authorized lab port.",
+        "evidence_file": "results/raw_scans/juice_shop_headers.txt"
+    },
+    {
+        "finding_id": "F02",
+        "observation": "Missing security header in observed response: content-security-policy",
+        "evidence_file": "results/raw_scans/juice_shop_headers.txt"
+    },
+    {
+        "finding_id": "F03",
+        "observation": "Missing security header in observed response: referrer-policy",
+        "evidence_file": "results/raw_scans/juice_shop_headers.txt"
+    },
+    {
+        "finding_id": "F04",
+        "observation": "Missing security header in observed response: strict-transport-security",
+        "evidence_file": "results/raw_scans/juice_shop_headers.txt"
+    }
+]

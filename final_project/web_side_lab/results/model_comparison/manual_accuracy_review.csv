@@ -1,0 +1,5 @@
+Finding,Hosted score,API score,Maximum score
+Cleartext HTTP,6,6,6
+Missing CSP,6,6,6
+Missing Referrer-Policy,6,6,6
+robots.txt directives,6,6,6

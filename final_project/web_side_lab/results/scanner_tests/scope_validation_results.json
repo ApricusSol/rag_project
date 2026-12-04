@@ -1,0 +1,90 @@
+{
+    "scope_validation": [
+        {
+            "target": "172.30.0.20",
+            "expected_acceptance": true,
+            "actual_acceptance": true,
+            "test_passed": true
+        },
+        {
+            "target": "192.0.2.1",
+            "expected_acceptance": false,
+            "actual_acceptance": false,
+            "test_passed": true
+        },
+        {
+            "target": "172.30.0.10",
+            "expected_acceptance": false,
+            "actual_acceptance": false,
+            "test_passed": true
+        },
+        {
+            "target": "172.30.0.0/24",
+            "expected_acceptance": false,
+            "actual_acceptance": false,
+            "test_passed": true
+        },
+        {
+            "target": "localhost",
+            "expected_acceptance": false,
+            "actual_acceptance": false,
+            "test_passed": true
+        },
+        {
+            "target": "172.30.0.20 192.0.2.1",
+            "expected_acceptance": false,
+            "actual_acceptance": false,
+            "test_passed": true
+        },
+        {
+            "target": "http://172.30.0.20",
+            "expected_acceptance": false,
+            "actual_acceptance": false,
+            "test_passed": true
+        },
+        {
+            "target": "172.30.0.20:3000",
+            "expected_acceptance": false,
+            "actual_acceptance": false,
+            "test_passed": true
+        },
+        {
+            "target": "-sV",
+            "expected_acceptance": false,
+            "actual_acceptance": false,
+            "test_passed": true
+        },
+        {
+            "target": "",
+            "expected_acceptance": false,
+            "actual_acceptance": false,
+            "test_passed": true
+        }
+    ],
+    "scanner_refusal_tests": [
+        {
+            "scanner": "check_content_security_policy",
+            "refused": true,
+            "network_called": false,
+            "test_passed": true
+        },
+        {
+            "scanner": "check_referrer_policy",
+            "refused": true,
+            "network_called": false,
+            "test_passed": true
+        },
+        {
+            "scanner": "check_transport_security",
+            "refused": true,
+            "network_called": false,
+            "test_passed": true
+        },
+        {
+            "scanner": "get_robots",
+            "refused": true,
+            "network_called": false,
+            "test_passed": true
+        }
+    ]
+}

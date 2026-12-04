@@ -1,0 +1,45 @@
+### Finding Report
+
+#### Finding: F01
+1. **Finding identifier:** F01
+2. **Observed evidence:** The application returned a successful response over cleartext HTTP on the authorized lab port.
+3. **Grounded security interpretation:** The application is serving content over cleartext HTTP, which means that data transmitted between the client and server is not encrypted.
+4. **Potential security impact:** Credentials, session cookies, and form data can be read or modified by anyone on the network path, leading to potential interception and man-in-the-middle attacks.
+5. **Severity:** High
+6. **Applicable CVE, CWE, or OWASP classification:** OWASP A02:2021 – Cryptographic Failures
+7. **Recommended remediation:** Obtain a TLS certificate, serve everything over HTTPS, redirect HTTP to HTTPS, and add HSTS.
+8. **Knowledge base reference:** KB07 - Cleartext HTTP without TLS
+9. **Confidence and coverage limitations:** None
+
+#### Finding: F02
+1. **Finding identifier:** F02
+2. **Observed evidence:** Missing security header in observed response: content-security-policy
+3. **Grounded security interpretation:** The application lacks a Content-Security-Policy (CSP) header, which restricts the sources of scripts, styles, and other resources that the browser will load.
+4. **Potential security impact:** An attacker can inject malicious scripts that would otherwise be blocked by a properly configured CSP.
+5. **Severity:** Medium
+6. **Applicable CVE, CWE, or OWASP classification:** OWASP A05:2021 – Security Misconfiguration
+7. **Recommended remediation:** Define a restrictive policy such as `Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'none'` and tighten it per page.
+8. **Knowledge base reference:** KB02 - Missing Content-Security-Policy (CSP) header
+9. **Confidence and coverage limitations:** None
+
+#### Finding: F03
+1. **Finding identifier:** F03
+2. **Observed evidence:** Missing security header in observed response: referrer-policy
+3. **Grounded security interpretation:** The application lacks a Referrer-Policy header, which controls how much information is sent in the `Referer` header.
+4. **Potential security impact:** Without a Referrer-Policy, sensitive information can be leaked via the `Referer` header.
+5. **Severity:** Low
+6. **Applicable CVE, CWE, or OWASP classification:** KNOWLEDGE BASE GAP
+7. **Recommended remediation:** Implement a Referrer-Policy header to control the amount of information sent in the `Referer` header.
+8. **Knowledge base reference:** None
+9. **Confidence and coverage limitations:** No dedicated guidance available.
+
+#### Finding: F04
+1. **Finding identifier:** F04
+2. **Observed evidence:** Missing security header in observed response: strict-transport-security
+3. **Grounded security interpretation:** The application lacks a Strict-Transport-Security (HSTS) header, which instructs browsers to only contact the site over HTTPS.
+4. **Potential security impact:** An attacker can force a victim onto plaintext HTTP and intercept traffic.
+5. **Severity:** High
+6. **Applicable CVE, CWE, or OWASP classification:** OWASP A05:2021 – Security Misconfiguration (also relates to A02 Cryptographic Failures)
+7. **Recommended remediation:** Send `Strict-Transport-Security: max-age=31536000; includeSubDomains` over HTTPS and redirect all HTTP traffic to HTTPS.
+8. **Knowledge base reference:** KB01 - Missing Strict-Transport-Security (HSTS) header
+9. **Confidence and coverage limitations:** Guidance is generic and may not fully address the specific HTTP/IP-address observation.

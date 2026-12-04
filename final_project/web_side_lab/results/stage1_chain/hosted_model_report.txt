@@ -1,0 +1,27 @@
+### Reconnaissance Observations Analysis
+
+#### Finding F01: Successful Response Over Cleartext HTTP
+1. **Finding Identifier:** F01
+2. **Security Interpretation:** The application is accessible over HTTP, which does not provide encryption for data in transit.
+3. **Potential Security Impact:** Sensitive data, such as login credentials and session tokens, can be intercepted and read by attackers on the network.
+4. **Estimated Severity:** Medium
+5. **Applicable CVE, CWE, or OWASP Category:** OWASP Top 10: A3-Sensitive Data Exposure
+6. **Recommended Remediation:** Enforce HTTPS for all communication and redirect HTTP requests to HTTPS.
+7. **Confidence and Verification Limitations:** High confidence based on observed behavior. Verification can be done by checking the application's configuration and network traffic.
+
+#### Finding F02: Missing Content-Security-Policy Header
+1. **Finding Identifier:** F02
+2. **Security Interpretation:** The application lacks a Content-Security-Policy (CSP) header, which can help mitigate cross-site scripting (XSS) and other code injection attacks.
+3. **Potential Security Impact:** Without CSP, the application is more vulnerable to XSS attacks, which can lead to data theft, session hijacking, and other malicious activities.
+4. **Estimated Severity:** High
+5. **Applicable CVE, CWE, or OWASP Category:** OWASP Top 10: A7-Cross-Site Scripting (XSS)
+6. **Recommended Remediation:** Implement a strict CSP header to restrict the sources of content that can be loaded and executed by the browser.
+7. **Confidence and Verification Limitations:** High confidence based on observed behavior. Verification can be done by checking the HTTP response headers.
+
+#### Finding F03: Missing Referrer-Policy Header
+1. **Finding Identifier:** F02
+2. **Security Interpretation:** The application lacks a Referrer-Policy header, which controls how much information is sent in the HTTP Referer header.
+3. **Potential Security Impact:** Without a Referrer-Policy, sensitive information such as session tokens can be leaked to third-party sites.
+4. **Estimated Severity:** Low to Medium
+5. **Applicable CVE, CWE, or OWASP Category:** OWASP Top 10: A7-Cross-Site Scripting (XSS)
+6. **Recommended Remediation:** Implement

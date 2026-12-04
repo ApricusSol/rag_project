@@ -1,0 +1,6 @@
+Experiment,Input tokens,Output tokens,Estimated cost (USD)
+Stage 1 - Initial,234,500,0.0003351
+Stage 1 - Extended,234,696,0.0004527
+Stage 2 - Retrieval,970,847,0.0006537
+Stage 3 - MCP Agent,3884,586,0.0009342
+Controlled comparison,1761,572,0.0006073499999999999

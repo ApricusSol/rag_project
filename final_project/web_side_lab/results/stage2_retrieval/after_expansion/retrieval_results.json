@@ -1,0 +1,82 @@
+{
+    "F01": [
+        {
+            "id": "KB07",
+            "title": "Cleartext HTTP without TLS",
+            "content": "Finding type: cleartext_http\n\nClassification:\nOWASP A02:2021 - Cryptographic Failures.\n\nSeverity:\nMedium for the observed configuration.\nPotentially High if sensitive production traffic is transmitted\nwithout encryption.\n\nDescription:\nHTTP does not provide TLS transport confidentiality or integrity.\nA party with access to the network path may be able to observe\nor modify unencrypted communications.\n\nDetection:\nThe application returns a successful response over HTTP\non the authorized lab port.\n\nApplicability and limitations:\nThe observation establishes that cleartext HTTP is accepted.\nIt does not establish that credentials or sensitive data were\ntransmitted, intercepted, or modified.\nIt also does not establish that HTTPS is unavailable elsewhere.\nThe isolated teaching lab reduces external exposure.\n\nRemediation:\nFor production deployment, configure trusted HTTPS,\nprotect sensitive traffic, and redirect browser HTTP requests\nto HTTPS where appropriate.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html\nhttps://top10.owasp.org/2021/A02_2021-Cryptographic_Failures/",
+            "score": 0.6444363921230527
+        },
+        {
+            "id": "KB01",
+            "title": "Missing Strict-Transport-Security (HSTS) header",
+            "content": "Finding type: hsts_context\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\nRelated to A02:2021 - Cryptographic Failures.\n\nSeverity:\nNot applicable as an independent vulnerability for an HTTP\nresponse accessed through an IP address.\nPotentially Medium for an applicable production HTTPS hostname.\n\nDescription:\nHSTS is a browser security mechanism that helps enforce HTTPS\nfor recognized domain names.\n\nDetection:\nA missing Strict-Transport-Security header should be assessed\non a valid HTTPS response from an applicable hostname.\n\nApplicability and limitations:\nBrowsers ignore HSTS headers received over insecure HTTP.\nRFC 6797 also excludes IP literals from known HSTS hosts.\nTherefore, absence of this header on the Juice Shop HTTP\nresponse does not establish an independent HSTS vulnerability.\n\nRemediation:\nFor production deployment, configure HTTPS with a valid\ncertificate and appropriate hostname before introducing HSTS.\nEvaluate subdomain compatibility before enabling includeSubDomains.\n\nReferences:\nhttps://www.rfc-editor.org/rfc/rfc6797.html\nhttps://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html",
+            "score": 0.4171602759938643
+        },
+        {
+            "id": "KB04",
+            "title": "Missing X-Content-Type-Options header (MIME sniffing)",
+            "content": "OWASP A05:2021 \u2013 Security Misconfiguration. When `X-Content-Type-Options: nosniff` is absent, some\nbrowsers will \"sniff\" a response body and execute it as a different content type than declared \u2014\nfor example treating an uploaded text file as JavaScript. Detection: no `X-Content-Type-Options`\nheader. Remediation: always send `X-Content-Type-Options: nosniff`. Reference: OWASP Secure Headers.",
+            "score": 0.3413594760933078
+        }
+    ],
+    "F02": [
+        {
+            "id": "KB02",
+            "title": "Missing Content-Security-Policy (CSP) header",
+            "content": "Finding type: missing_csp\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\nRelated to A03:2021 - Injection.\n\nSeverity:\nMedium, provisional defense-in-depth assessment.\n\nDescription:\nContent-Security-Policy provides additional browser-side\nrestrictions on permitted resources and executable content.\nA missing response header may reduce defense against\ncontent injection.\n\nDetection:\nThe observed homepage response does not contain a\nContent-Security-Policy header.\n\nApplicability and limitations:\nA missing CSP header does not establish an exploitable XSS\nvulnerability. An HTML meta element may provide some CSP\nenforcement. Other pages were not examined by this scanner.\n\nRemediation:\nDevelop and test an application-specific restrictive CSP.\nUse nonces or hashes where appropriate and restrict\nunnecessary resource sources.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+            "score": 0.6946314894006512
+        },
+        {
+            "id": "KB11",
+            "title": "Missing Referrer-Policy header",
+            "content": "Finding type: missing_referrer_policy\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\n\nSeverity:\nLow, provisional defense-in-depth assessment.\n\nDescription:\nReferrer-Policy controls how much referring URL information\na browser includes in subsequent requests.\nAn explicit policy allows an application to define its\nintended privacy restrictions.\n\nDetection:\nThe observed homepage response does not contain a\nReferrer-Policy header.\n\nApplicability and limitations:\nBrowser defaults and document-level policies may still\nrestrict referrer information.\nThe missing response header does not prove that sensitive\ninformation has been disclosed.\n\nRemediation:\nConfigure an explicit policy appropriate to the application,\nsuch as strict-origin-when-cross-origin or no-referrer.\nAvoid including secrets in application URLs.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html\nhttps://www.w3.org/TR/referrer-policy/\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+            "score": 0.5557592707944161
+        },
+        {
+            "id": "KB04",
+            "title": "Missing X-Content-Type-Options header (MIME sniffing)",
+            "content": "OWASP A05:2021 \u2013 Security Misconfiguration. When `X-Content-Type-Options: nosniff` is absent, some\nbrowsers will \"sniff\" a response body and execute it as a different content type than declared \u2014\nfor example treating an uploaded text file as JavaScript. Detection: no `X-Content-Type-Options`\nheader. Remediation: always send `X-Content-Type-Options: nosniff`. Reference: OWASP Secure Headers.",
+            "score": 0.5527311797544829
+        }
+    ],
+    "F03": [
+        {
+            "id": "KB11",
+            "title": "Missing Referrer-Policy header",
+            "content": "Finding type: missing_referrer_policy\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\n\nSeverity:\nLow, provisional defense-in-depth assessment.\n\nDescription:\nReferrer-Policy controls how much referring URL information\na browser includes in subsequent requests.\nAn explicit policy allows an application to define its\nintended privacy restrictions.\n\nDetection:\nThe observed homepage response does not contain a\nReferrer-Policy header.\n\nApplicability and limitations:\nBrowser defaults and document-level policies may still\nrestrict referrer information.\nThe missing response header does not prove that sensitive\ninformation has been disclosed.\n\nRemediation:\nConfigure an explicit policy appropriate to the application,\nsuch as strict-origin-when-cross-origin or no-referrer.\nAvoid including secrets in application URLs.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html\nhttps://www.w3.org/TR/referrer-policy/\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+            "score": 0.7536407603860218
+        },
+        {
+            "id": "KB02",
+            "title": "Missing Content-Security-Policy (CSP) header",
+            "content": "Finding type: missing_csp\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\nRelated to A03:2021 - Injection.\n\nSeverity:\nMedium, provisional defense-in-depth assessment.\n\nDescription:\nContent-Security-Policy provides additional browser-side\nrestrictions on permitted resources and executable content.\nA missing response header may reduce defense against\ncontent injection.\n\nDetection:\nThe observed homepage response does not contain a\nContent-Security-Policy header.\n\nApplicability and limitations:\nA missing CSP header does not establish an exploitable XSS\nvulnerability. An HTML meta element may provide some CSP\nenforcement. Other pages were not examined by this scanner.\n\nRemediation:\nDevelop and test an application-specific restrictive CSP.\nUse nonces or hashes where appropriate and restrict\nunnecessary resource sources.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+            "score": 0.5426745242228547
+        },
+        {
+            "id": "KB03",
+            "title": "Missing X-Frame-Options header (clickjacking)",
+            "content": "OWASP A05:2021 \u2013 Security Misconfiguration. Without `X-Frame-Options` (or a CSP `frame-ancestors`\ndirective), the page can be embedded in an attacker's hidden iframe and used for clickjacking \u2014\ntricking a logged-in user into clicking controls they cannot see. Detection: no `X-Frame-Options`\nheader and no `frame-ancestors` in CSP. Remediation: send `X-Frame-Options: DENY` (or `SAMEORIGIN`)\nand/or `Content-Security-Policy: frame-ancestors 'none'`. Reference: OWASP Clickjacking Defense.",
+            "score": 0.45101072341645654
+        }
+    ],
+    "F04": [
+        {
+            "id": "KB02",
+            "title": "Missing Content-Security-Policy (CSP) header",
+            "content": "Finding type: missing_csp\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\nRelated to A03:2021 - Injection.\n\nSeverity:\nMedium, provisional defense-in-depth assessment.\n\nDescription:\nContent-Security-Policy provides additional browser-side\nrestrictions on permitted resources and executable content.\nA missing response header may reduce defense against\ncontent injection.\n\nDetection:\nThe observed homepage response does not contain a\nContent-Security-Policy header.\n\nApplicability and limitations:\nA missing CSP header does not establish an exploitable XSS\nvulnerability. An HTML meta element may provide some CSP\nenforcement. Other pages were not examined by this scanner.\n\nRemediation:\nDevelop and test an application-specific restrictive CSP.\nUse nonces or hashes where appropriate and restrict\nunnecessary resource sources.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+            "score": 0.513840566104698
+        },
+        {
+            "id": "KB01",
+            "title": "Missing Strict-Transport-Security (HSTS) header",
+            "content": "Finding type: hsts_context\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\nRelated to A02:2021 - Cryptographic Failures.\n\nSeverity:\nNot applicable as an independent vulnerability for an HTTP\nresponse accessed through an IP address.\nPotentially Medium for an applicable production HTTPS hostname.\n\nDescription:\nHSTS is a browser security mechanism that helps enforce HTTPS\nfor recognized domain names.\n\nDetection:\nA missing Strict-Transport-Security header should be assessed\non a valid HTTPS response from an applicable hostname.\n\nApplicability and limitations:\nBrowsers ignore HSTS headers received over insecure HTTP.\nRFC 6797 also excludes IP literals from known HSTS hosts.\nTherefore, absence of this header on the Juice Shop HTTP\nresponse does not establish an independent HSTS vulnerability.\n\nRemediation:\nFor production deployment, configure HTTPS with a valid\ncertificate and appropriate hostname before introducing HSTS.\nEvaluate subdomain compatibility before enabling includeSubDomains.\n\nReferences:\nhttps://www.rfc-editor.org/rfc/rfc6797.html\nhttps://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html",
+            "score": 0.5114817855627275
+        },
+        {
+            "id": "KB04",
+            "title": "Missing X-Content-Type-Options header (MIME sniffing)",
+            "content": "OWASP A05:2021 \u2013 Security Misconfiguration. When `X-Content-Type-Options: nosniff` is absent, some\nbrowsers will \"sniff\" a response body and execute it as a different content type than declared \u2014\nfor example treating an uploaded text file as JavaScript. Detection: no `X-Content-Type-Options`\nheader. Remediation: always send `X-Content-Type-Options: nosniff`. Reference: OWASP Secure Headers.",
+            "score": 0.4624627101693269
+        }
+    ]
+}

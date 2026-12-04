@@ -1,0 +1,686 @@
+{
+    "historical_results": {
+        "stage1_chain/api_model_report.txt": "### Finding F01\n1. **Finding Identifier**: F01\n2. **Security Interpretation**: The application is accessible over HTTP, which does not encrypt data in transit.\n3. **Potential Security Impact**: Sensitive information could be intercepted by attackers during transmission, leading to data breaches or man-in-the-middle attacks.\n4. **Estimated Severity**: High\n5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A3: Sensitive Data Exposure\n6. **Recommended Remediation**: Implement HTTPS to encrypt data in transit and redirect all HTTP traffic to HTTPS.\n7. **Confidence and Verification Limitations**: High confidence based on observed response; requires verification of all endpoints to ensure HTTPS is enforced.\n\n---\n\n### Finding F02\n1. **Finding Identifier**: F02\n2. **Security Interpretation**: The absence of a Content Security Policy (CSP) header increases the risk of cross-site scripting (XSS) and data injection attacks.\n3. **Potential Security Impact**: Attackers could exploit XSS vulnerabilities to execute malicious scripts in the context of the user\u2019s session.\n4. **Estimated Severity**: Medium\n5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A7: Cross-Site Scripting (XSS)\n6. **Recommended Remediation**: Implement a Content Security Policy that restricts sources of content and scripts.\n7. **Confidence and Verification Limitations**: Moderate confidence based on observed response; requires verification of application behavior under various scenarios.\n\n---\n\n### Finding F03\n1. **Finding Identifier**: F03\n2. **Security Interpretation**: The absence of a Referrer-Policy header may expose sensitive information in HTTP referrer headers.\n3. **Potential Security Impact**: Sensitive data could be leaked to third-party sites through referrer information, potentially leading to privacy violations.\n4. **Estimated Severity**: Medium\n5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A6: Security Misconfiguration\n6. **Recommended Remediation**: Implement a Referrer-Policy header to control the amount of referrer information sent with requests.\n7. **Confidence and Verification Limitations**: Moderate confidence based on observed response; requires verification of referrer behavior across different browsers.\n\n---\n\n### Finding F04\n1. **Finding Identifier**: F04\n2. **",
+        "stage1_chain/extended_run/api_model_report.txt": "### Finding F01\n1. **Finding Identifier**: F01\n2. **Security Interpretation**: The application is accessible over HTTP, which does not encrypt data in transit.\n3. **Potential Security Impact**: Sensitive information could be intercepted by attackers during transmission, leading to data breaches or man-in-the-middle attacks.\n4. **Estimated Severity**: High\n5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A3: Sensitive Data Exposure\n6. **Recommended Remediation**: Implement HTTPS to encrypt data in transit and redirect all HTTP traffic to HTTPS.\n7. **Confidence and Verification Limitations**: Confidence is high based on the observation of cleartext HTTP. Verification requires testing the application\u2019s response to HTTPS requests.\n\n---\n\n### Finding F02\n1. **Finding Identifier**: F02\n2. **Security Interpretation**: The absence of a Content Security Policy (CSP) header increases the risk of cross-site scripting (XSS) and data injection attacks.\n3. **Potential Security Impact**: Attackers could execute malicious scripts in the context of the user\u2019s session, potentially leading to data theft or session hijacking.\n4. **Estimated Severity**: Medium\n5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A7: Cross-Site Scripting (XSS)\n6. **Recommended Remediation**: Implement a Content Security Policy that defines which sources of content are trusted.\n7. **Confidence and Verification Limitations**: Confidence is moderate based on the absence of the header in the response. Verification requires further testing to confirm the effectiveness of the implemented CSP.\n\n---\n\n### Finding F03\n1. **Finding Identifier**: F03\n2. **Security Interpretation**: The lack of a Referrer-Policy header may expose sensitive information in the HTTP referrer header when navigating away from the site.\n3. **Potential Security Impact**: Sensitive data could be leaked to third-party sites, potentially leading to privacy violations.\n4. **Estimated Severity**: Low to Medium\n5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A6: Security Misconfiguration\n6. **Recommended Remediation**: Implement a Referrer-Policy header to control the amount of referrer information that is passed when navigating away from the site.\n7. **Confidence and Verification Limitations**: Confidence is moderate based on the absence of the header in the response. Verification requires testing to ensure the header is not set elsewhere.\n\n---\n\n### Finding F04\n1. **Finding Identifier**: F04\n2. **Security Interpretation**: The absence of the Strict-Transport-Security (HSTS) header means that the application does not enforce the use of HTTPS for future requests.\n3. **Potential Security Impact**: Users may inadvertently access the application over HTTP, exposing them to man-in-the-middle attacks.\n4. **Estimated Severity**: High\n5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A6: Security Misconfiguration\n6. **Recommended Remediation**: Implement the Strict-Transport-Security header to enforce HTTPS and prevent downgrade attacks.\n7. **Confidence and Verification Limitations**: Confidence is high based on the absence of the header in the response. Verification requires testing to confirm that HSTS is not implemented.",
+        "stage1_chain/extended_run/hosted_model_report.txt": "### Reconnaissance Observations Analysis\n\n#### Finding F01: Application Responds Over Cleartext HTTP\n1. **Finding Identifier:** F01\n2. **Security Interpretation:** The application is accessible over HTTP, which does not provide encryption for data in transit. This can expose sensitive information to eavesdroppers.\n3. **Potential Security Impact:** Sensitive data, such as user credentials and session tokens, can be intercepted and read by attackers.\n4. **Estimated Severity:** High\n5. **Applicable CVE, CWE, or OWASP Category:** OWASP A3: Sensitive Data Exposure\n6. **Recommended Remediation:** Enforce HTTPS for all communication and redirect HTTP requests to HTTPS. Implement HSTS (HTTP Strict Transport Security) to prevent downgrade attacks.\n7. **Confidence and Verification Limitations:** High confidence based on observed behavior. Verification can be done by checking if the application enforces HTTPS and includes HSTS headers.\n\n#### Finding F02: Missing Content-Security-Policy Header\n1. **Finding Identifier:** F02\n2. **Security Interpretation:** The absence of a Content-Security-Policy (CSP) header allows the browser to load resources from any source, increasing the risk of cross-site scripting (XSS) and other content injection attacks.\n3. **Potential Security Impact:** Malicious scripts can be injected into the application, leading to data theft, account hijacking, or other malicious activities.\n4. **Estimated Severity:** Medium\n5. **Applicable CVE, CWE, or OWASP Category:** OWASP A7: Cross-Site Scripting (XSS)\n6. **Recommended Remediation:** Implement a strict CSP header to restrict the sources from which resources can be loaded and executed.\n7. **Confidence and Verification Limitations:** High confidence based on observed behavior. Verification can be done by checking if the CSP header is present and properly configured.\n\n#### Finding F03: Missing Referrer-Policy Header\n1. **Finding Identifier:** F03\n2. **Security Interpretation:** The absence of a Referrer-Policy header can expose the URL of the referring page, potentially revealing sensitive information.\n3. **Potential Security Impact:** Sensitive information, such as session tokens or user IDs, can be leaked through the referrer header.\n4. **Estimated Severity:** Low\n5. **Applicable CVE, CWE, or OWASP Category:** OWASP A7: Cross-Site Scripting (XSS)\n6. **Recommended Remediation:** Implement a Referrer-Policy header to control how much information is sent in the `Referer` header.\n7. **Confidence and Verification Limitations:** High confidence based on observed behavior. Verification can be done by checking if the Referrer-Policy header is present and properly configured.\n\n#### Finding F04: Missing Strict-Transport-Security Header\n1. **Finding Identifier:** F02\n2. **Security Interpretation:** The absence of an HTTP Strict Transport Security (HSTS) header means that the browser will not enforce HTTPS for the domain, allowing for potential downgrade attacks.\n3. **Potential Security Impact:** Attackers can perform man-in-the-middle (MITM) attacks by intercepting and modifying HTTP traffic.\n4. **Estimated Severity:** High\n5. **Applicable CVE, CWE, or OWASP Category:** OWASP A3: Sensitive Data Exposure\n6. **Recommended Remediation:** Implement an HSTS header to enforce HTTPS and prevent downgrade attacks.\n7. **Confidence and Verification Limitations:** High confidence based on observed behavior. Verification can be done by checking if the HSTS header is present and properly configured.",
+        "stage1_chain/extended_run/stage1_metrics.json": {
+            "hosted_model": {
+                "report": "### Reconnaissance Observations Analysis\n\n#### Finding F01: Application Responds Over Cleartext HTTP\n1. **Finding Identifier:** F01\n2. **Security Interpretation:** The application is accessible over HTTP, which does not provide encryption for data in transit. This can expose sensitive information to eavesdroppers.\n3. **Potential Security Impact:** Sensitive data, such as user credentials and session tokens, can be intercepted and read by attackers.\n4. **Estimated Severity:** High\n5. **Applicable CVE, CWE, or OWASP Category:** OWASP A3: Sensitive Data Exposure\n6. **Recommended Remediation:** Enforce HTTPS for all communication and redirect HTTP requests to HTTPS. Implement HSTS (HTTP Strict Transport Security) to prevent downgrade attacks.\n7. **Confidence and Verification Limitations:** High confidence based on observed behavior. Verification can be done by checking if the application enforces HTTPS and includes HSTS headers.\n\n#### Finding F02: Missing Content-Security-Policy Header\n1. **Finding Identifier:** F02\n2. **Security Interpretation:** The absence of a Content-Security-Policy (CSP) header allows the browser to load resources from any source, increasing the risk of cross-site scripting (XSS) and other content injection attacks.\n3. **Potential Security Impact:** Malicious scripts can be injected into the application, leading to data theft, account hijacking, or other malicious activities.\n4. **Estimated Severity:** Medium\n5. **Applicable CVE, CWE, or OWASP Category:** OWASP A7: Cross-Site Scripting (XSS)\n6. **Recommended Remediation:** Implement a strict CSP header to restrict the sources from which resources can be loaded and executed.\n7. **Confidence and Verification Limitations:** High confidence based on observed behavior. Verification can be done by checking if the CSP header is present and properly configured.\n\n#### Finding F03: Missing Referrer-Policy Header\n1. **Finding Identifier:** F03\n2. **Security Interpretation:** The absence of a Referrer-Policy header can expose the URL of the referring page, potentially revealing sensitive information.\n3. **Potential Security Impact:** Sensitive information, such as session tokens or user IDs, can be leaked through the referrer header.\n4. **Estimated Severity:** Low\n5. **Applicable CVE, CWE, or OWASP Category:** OWASP A7: Cross-Site Scripting (XSS)\n6. **Recommended Remediation:** Implement a Referrer-Policy header to control how much information is sent in the `Referer` header.\n7. **Confidence and Verification Limitations:** High confidence based on observed behavior. Verification can be done by checking if the Referrer-Policy header is present and properly configured.\n\n#### Finding F04: Missing Strict-Transport-Security Header\n1. **Finding Identifier:** F02\n2. **Security Interpretation:** The absence of an HTTP Strict Transport Security (HSTS) header means that the browser will not enforce HTTPS for the domain, allowing for potential downgrade attacks.\n3. **Potential Security Impact:** Attackers can perform man-in-the-middle (MITM) attacks by intercepting and modifying HTTP traffic.\n4. **Estimated Severity:** High\n5. **Applicable CVE, CWE, or OWASP Category:** OWASP A3: Sensitive Data Exposure\n6. **Recommended Remediation:** Implement an HSTS header to enforce HTTPS and prevent downgrade attacks.\n7. **Confidence and Verification Limitations:** High confidence based on observed behavior. Verification can be done by checking if the HSTS header is present and properly configured.",
+                "execution_time_seconds": 9.625692667963449,
+                "token_usage": {
+                    "input_tokens": 239,
+                    "output_tokens": 751,
+                    "total_tokens": 990
+                },
+                "max_output_tokens": 1500
+            },
+            "api_model": {
+                "report": "### Finding F01\n1. **Finding Identifier**: F01\n2. **Security Interpretation**: The application is accessible over HTTP, which does not encrypt data in transit.\n3. **Potential Security Impact**: Sensitive information could be intercepted by attackers during transmission, leading to data breaches or man-in-the-middle attacks.\n4. **Estimated Severity**: High\n5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A3: Sensitive Data Exposure\n6. **Recommended Remediation**: Implement HTTPS to encrypt data in transit and redirect all HTTP traffic to HTTPS.\n7. **Confidence and Verification Limitations**: Confidence is high based on the observation of cleartext HTTP. Verification requires testing the application\u2019s response to HTTPS requests.\n\n---\n\n### Finding F02\n1. **Finding Identifier**: F02\n2. **Security Interpretation**: The absence of a Content Security Policy (CSP) header increases the risk of cross-site scripting (XSS) and data injection attacks.\n3. **Potential Security Impact**: Attackers could execute malicious scripts in the context of the user\u2019s session, potentially leading to data theft or session hijacking.\n4. **Estimated Severity**: Medium\n5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A7: Cross-Site Scripting (XSS)\n6. **Recommended Remediation**: Implement a Content Security Policy that defines which sources of content are trusted.\n7. **Confidence and Verification Limitations**: Confidence is moderate based on the absence of the header in the response. Verification requires further testing to confirm the effectiveness of the implemented CSP.\n\n---\n\n### Finding F03\n1. **Finding Identifier**: F03\n2. **Security Interpretation**: The lack of a Referrer-Policy header may expose sensitive information in the HTTP referrer header when navigating away from the site.\n3. **Potential Security Impact**: Sensitive data could be leaked to third-party sites, potentially leading to privacy violations.\n4. **Estimated Severity**: Low to Medium\n5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A6: Security Misconfiguration\n6. **Recommended Remediation**: Implement a Referrer-Policy header to control the amount of referrer information that is passed when navigating away from the site.\n7. **Confidence and Verification Limitations**: Confidence is moderate based on the absence of the header in the response. Verification requires testing to ensure the header is not set elsewhere.\n\n---\n\n### Finding F04\n1. **Finding Identifier**: F04\n2. **Security Interpretation**: The absence of the Strict-Transport-Security (HSTS) header means that the application does not enforce the use of HTTPS for future requests.\n3. **Potential Security Impact**: Users may inadvertently access the application over HTTP, exposing them to man-in-the-middle attacks.\n4. **Estimated Severity**: High\n5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A6: Security Misconfiguration\n6. **Recommended Remediation**: Implement the Strict-Transport-Security header to enforce HTTPS and prevent downgrade attacks.\n7. **Confidence and Verification Limitations**: Confidence is high based on the absence of the header in the response. Verification requires testing to confirm that HSTS is not implemented.",
+                "execution_time_seconds": 8.41779514303198,
+                "token_usage": {
+                    "input_tokens": 234,
+                    "output_tokens": 696,
+                    "total_tokens": 930,
+                    "input_token_details": {
+                        "audio": 0,
+                        "cache_read": 0
+                    },
+                    "output_token_details": {
+                        "audio": 0,
+                        "reasoning": 0
+                    }
+                },
+                "max_output_tokens": 1500
+            }
+        },
+        "stage1_chain/hosted_model_report.txt": "### Reconnaissance Observations Analysis\n\n#### Finding F01: Successful Response Over Cleartext HTTP\n1. **Finding Identifier:** F01\n2. **Security Interpretation:** The application is accessible over HTTP, which does not provide encryption for data in transit.\n3. **Potential Security Impact:** Sensitive data, such as login credentials and session tokens, can be intercepted and read by attackers on the network.\n4. **Estimated Severity:** Medium\n5. **Applicable CVE, CWE, or OWASP Category:** OWASP Top 10: A3-Sensitive Data Exposure\n6. **Recommended Remediation:** Enforce HTTPS for all communication and redirect HTTP requests to HTTPS.\n7. **Confidence and Verification Limitations:** High confidence based on observed behavior. Verification can be done by checking the application's configuration and network traffic.\n\n#### Finding F02: Missing Content-Security-Policy Header\n1. **Finding Identifier:** F02\n2. **Security Interpretation:** The application lacks a Content-Security-Policy (CSP) header, which can help mitigate cross-site scripting (XSS) and other code injection attacks.\n3. **Potential Security Impact:** Without CSP, the application is more vulnerable to XSS attacks, which can lead to data theft, session hijacking, and other malicious activities.\n4. **Estimated Severity:** High\n5. **Applicable CVE, CWE, or OWASP Category:** OWASP Top 10: A7-Cross-Site Scripting (XSS)\n6. **Recommended Remediation:** Implement a strict CSP header to restrict the sources of content that can be loaded and executed by the browser.\n7. **Confidence and Verification Limitations:** High confidence based on observed behavior. Verification can be done by checking the HTTP response headers.\n\n#### Finding F03: Missing Referrer-Policy Header\n1. **Finding Identifier:** F02\n2. **Security Interpretation:** The application lacks a Referrer-Policy header, which controls how much information is sent in the HTTP Referer header.\n3. **Potential Security Impact:** Without a Referrer-Policy, sensitive information such as session tokens can be leaked to third-party sites.\n4. **Estimated Severity:** Low to Medium\n5. **Applicable CVE, CWE, or OWASP Category:** OWASP Top 10: A7-Cross-Site Scripting (XSS)\n6. **Recommended Remediation:** Implement",
+        "stage1_chain/stage1_metrics.json": {
+            "stage": "Stage 1 - Chain",
+            "finding_count": 4,
+            "knowledge_retrieval": false,
+            "hosted_model": {
+                "model": "qwen2.5:14b",
+                "execution_time_seconds": 6.463060347014107,
+                "token_usage": {
+                    "input_tokens": 239,
+                    "output_tokens": 500,
+                    "total_tokens": 739
+                }
+            },
+            "api_model": {
+                "model": "gpt-4o-mini",
+                "execution_time_seconds": 6.689707524958067,
+                "token_usage": {
+                    "input_tokens": 234,
+                    "output_tokens": 500,
+                    "total_tokens": 734,
+                    "input_token_details": {
+                        "audio": 0,
+                        "cache_read": 0
+                    },
+                    "output_token_details": {
+                        "audio": 0,
+                        "reasoning": 0
+                    }
+                }
+            }
+        },
+        "stage2_retrieval/after_expansion/coverage_comparison.json": {
+            "before": {
+                "total_observations": 4,
+                "grounded": 2,
+                "partial": 1,
+                "gaps": 1,
+                "topic_coverage_percent": 75.0,
+                "applicable_coverage_percent": 50.0
+            },
+            "after": {
+                "total_observations": 4,
+                "grounded": 4,
+                "gaps": 0,
+                "applicable_coverage_percent": 100.0,
+                "retrieval_time_seconds": 1.0111773509997874
+            },
+            "improvement_percentage_points": 50.0
+        },
+        "stage2_retrieval/after_expansion/coverage_review.json": [
+            {
+                "finding_id": "F01",
+                "expected_kb_id": "KB07",
+                "status": "grounded",
+                "score": 0.6444363921230527,
+                "disposition": "configuration_observation",
+                "reason": "Direct cleartext HTTP guidance with context-specific severity and limitations."
+            },
+            {
+                "finding_id": "F02",
+                "expected_kb_id": "KB02",
+                "status": "grounded",
+                "score": 0.6946314894006512,
+                "disposition": "configuration_observation",
+                "reason": "Direct CSP guidance without claiming confirmed XSS."
+            },
+            {
+                "finding_id": "F03",
+                "expected_kb_id": "KB11",
+                "status": "grounded",
+                "score": 0.7536407603860218,
+                "disposition": "configuration_observation",
+                "reason": "New Referrer-Policy guidance addresses the original gap."
+            },
+            {
+                "finding_id": "F04",
+                "expected_kb_id": "KB01",
+                "status": "grounded",
+                "score": 0.5114817855627275,
+                "disposition": "contextual_not_applicable",
+                "reason": "HSTS guidance supports a contextual not-applicable assessment for HTTP accessed through an IP address."
+            }
+        ],
+        "stage2_retrieval/after_expansion/scanner_coverage.json": [
+            {
+                "tool": "check_content_security_policy",
+                "type": "missing_csp",
+                "observation": "Content-Security-Policy header missing from the observed homepage response.",
+                "expected_kb_id": "KB02",
+                "status": "grounded",
+                "matched_entry": {
+                    "id": "KB02",
+                    "title": "Missing Content-Security-Policy (CSP) header",
+                    "content": "Finding type: missing_csp\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\nRelated to A03:2021 - Injection.\n\nSeverity:\nMedium, provisional defense-in-depth assessment.\n\nDescription:\nContent-Security-Policy provides additional browser-side\nrestrictions on permitted resources and executable content.\nA missing response header may reduce defense against\ncontent injection.\n\nDetection:\nThe observed homepage response does not contain a\nContent-Security-Policy header.\n\nApplicability and limitations:\nA missing CSP header does not establish an exploitable XSS\nvulnerability. An HTML meta element may provide some CSP\nenforcement. Other pages were not examined by this scanner.\n\nRemediation:\nDevelop and test an application-specific restrictive CSP.\nUse nonces or hashes where appropriate and restrict\nunnecessary resource sources.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+                    "score": 0.6883398896411749
+                }
+            },
+            {
+                "tool": "check_referrer_policy",
+                "type": "missing_referrer_policy",
+                "observation": "Referrer-Policy header missing from the observed homepage response.",
+                "expected_kb_id": "KB11",
+                "status": "grounded",
+                "matched_entry": {
+                    "id": "KB11",
+                    "title": "Missing Referrer-Policy header",
+                    "content": "Finding type: missing_referrer_policy\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\n\nSeverity:\nLow, provisional defense-in-depth assessment.\n\nDescription:\nReferrer-Policy controls how much referring URL information\na browser includes in subsequent requests.\nAn explicit policy allows an application to define its\nintended privacy restrictions.\n\nDetection:\nThe observed homepage response does not contain a\nReferrer-Policy header.\n\nApplicability and limitations:\nBrowser defaults and document-level policies may still\nrestrict referrer information.\nThe missing response header does not prove that sensitive\ninformation has been disclosed.\n\nRemediation:\nConfigure an explicit policy appropriate to the application,\nsuch as strict-origin-when-cross-origin or no-referrer.\nAvoid including secrets in application URLs.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html\nhttps://www.w3.org/TR/referrer-policy/\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+                    "score": 0.6830762819612132
+                }
+            },
+            {
+                "tool": "check_transport_security",
+                "type": "cleartext_http",
+                "observation": "The application returned a successful response over cleartext HTTP.",
+                "expected_kb_id": "KB07",
+                "status": "grounded",
+                "matched_entry": {
+                    "id": "KB07",
+                    "title": "Cleartext HTTP without TLS",
+                    "content": "Finding type: cleartext_http\n\nClassification:\nOWASP A02:2021 - Cryptographic Failures.\n\nSeverity:\nMedium for the observed configuration.\nPotentially High if sensitive production traffic is transmitted\nwithout encryption.\n\nDescription:\nHTTP does not provide TLS transport confidentiality or integrity.\nA party with access to the network path may be able to observe\nor modify unencrypted communications.\n\nDetection:\nThe application returns a successful response over HTTP\non the authorized lab port.\n\nApplicability and limitations:\nThe observation establishes that cleartext HTTP is accepted.\nIt does not establish that credentials or sensitive data were\ntransmitted, intercepted, or modified.\nIt also does not establish that HTTPS is unavailable elsewhere.\nThe isolated teaching lab reduces external exposure.\n\nRemediation:\nFor production deployment, configure trusted HTTPS,\nprotect sensitive traffic, and redirect browser HTTP requests\nto HTTPS where appropriate.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html\nhttps://top10.owasp.org/2021/A02_2021-Cryptographic_Failures/",
+                    "score": 0.5062140436170953
+                }
+            },
+            {
+                "tool": "get_robots",
+                "type": "robots_directives",
+                "observation": "The public robots.txt response contains Disallow directives.",
+                "expected_kb_id": "KB10",
+                "status": "grounded",
+                "matched_entry": {
+                    "id": "KB10",
+                    "title": "Directory and resource exposure via robots.txt",
+                    "content": "Finding type: robots_directives\n\nClassification:\nReconnaissance and information disclosure observation.\nPotentially related to OWASP A05:2021 - Security Misconfiguration\nif sensitive resource information is unnecessarily disclosed.\n\nSeverity:\nInformational for the observed Disallow directive alone.\n\nDescription:\nThe public robots.txt file provides instructions to web crawlers.\nDisallow directives can reveal resource path names but do not\nenforce authorization.\n\nDetection:\nA successful robots.txt response contains one or more\nDisallow directives.\n\nApplicability and limitations:\nA listed path does not prove that the resource exists,\ncontains sensitive information, or is accessible without\nauthorization.\nThe scanner does not visit the listed paths.\n\nRemediation:\nEnforce authentication and authorization independently\nof crawler directives. Avoid unnecessarily advertising\nsensitive resource names.\n\nReferences:\nhttps://www.rfc-editor.org/rfc/rfc9309.html\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+                    "score": 0.6193755781975281
+                }
+            }
+        ],
+        "stage2_retrieval/before_expansion/api_model_report.txt": "### Finding F01\n1. **Finding identifier**: F01\n2. **Observed evidence**: The application returned a successful response over cleartext HTTP on the authorized lab port.\n3. **Grounded security interpretation**: The application is serving content over HTTP instead of HTTPS, exposing sensitive data to potential interception.\n4. **Potential security impact**: Credentials, session cookies, and form data can be read or modified by anyone on the network path, leading to potential account compromise or data leakage.\n5. **Severity**: High\n6. **Applicable CVE, CWE, or OWASP classification**: OWASP A02:2021 \u2013 Cryptographic Failures\n7. **Recommended remediation**: Obtain a TLS certificate, serve everything over HTTPS, redirect HTTP to HTTPS, and add HSTS.\n8. **Knowledge base reference**: KB07 - Cleartext HTTP without TLS\n9. **Confidence and coverage limitations**: None\n\n---\n\n### Finding F02\n1. **Finding identifier**: F02\n2. **Observed evidence**: Missing security header in observed response: content-security-policy.\n3. **Grounded security interpretation**: The absence of a Content-Security-Policy (CSP) header increases the risk of Cross-Site Scripting (XSS) attacks by allowing untrusted sources to execute scripts.\n4. **Potential security impact**: An attacker could inject malicious scripts that execute in the context of the user\u2019s session, potentially leading to data theft or session hijacking.\n5. **Severity**: High\n6. **Applicable CVE, CWE, or OWASP classification**: OWASP A05:2021 \u2013 Security Misconfiguration; relates to A03 Injection (Cross-Site Scripting).\n7. **Recommended remediation**: Define a restrictive policy such as `Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'none'` and tighten it per page.\n8. **Knowledge base reference**: KB02 - Missing Content-Security-Policy (CSP) header\n9. **Confidence and coverage limitations**: None\n\n---\n\n### Finding F03\n1. **Finding identifier**: F03\n2. **Observed evidence**: Missing security header in observed response: referrer-policy.\n3. **Grounded security interpretation**: No specific guidance is available regarding the absence of the Referrer-Policy header.\n4. **Potential security impact**: Without a Referrer-Policy, sensitive information may be leaked through the Referer header when navigating from the application to other sites.\n5. **Severity**: KNOWLEDGE BASE GAP\n6. **Applicable CVE, CWE, or OWASP classification**: None\n7. **Recommended remediation**: Implement a Referrer-Policy header to control the amount of referrer information that is passed when navigating away from the site.\n8. **Knowledge base reference**: None\n9. **Confidence and coverage limitations**: No relevant guidance retrieved for this finding.\n\n---\n\n### Finding F04\n1. **Finding identifier**: F04\n2. **Observed evidence**: Missing security header in observed response: strict-transport-security.\n3. **Grounded security interpretation**: The absence of the Strict-Transport-Security (HSTS) header means that browsers may not enforce HTTPS, leaving the application vulnerable to man-in-the-middle attacks.\n4. **Potential security impact**: An attacker could force a victim onto plaintext HTTP, intercepting traffic and potentially compromising sensitive data.\n5. **Severity**: High\n6. **Applicable CVE, CWE, or OWASP classification**: OWASP A05:2021 \u2013 Security Misconfiguration; relates to A02 Cryptographic Failures.\n7. **Recommended remediation**: Send `Strict-Transport-Security: max-age=31536000; includeSubDomains` over HTTPS, and redirect all HTTP traffic to HTTPS.\n8. **Knowledge base reference**: KB01 - Missing Strict-Transport-Security (HSTS) header\n9. **Confidence and coverage limitations**: The applicability of HSTS guidance to this specific HTTP/IP-address observation is incomplete.",
+        "stage2_retrieval/before_expansion/coverage_results.json": [
+            {
+                "finding_id": "F01",
+                "observation": "The application returned a successful response over cleartext HTTP on the authorized lab port.",
+                "status": "grounded",
+                "matched_guidance": {
+                    "entry_id": "KB07",
+                    "title": "Cleartext HTTP without TLS",
+                    "score": 0.521956286163238,
+                    "guidance": "Cleartext HTTP without TLS\nOWASP A02:2021 \u2013 Cryptographic Failures. Serving the site over `http://` rather than `https://`\nmeans credentials, session cookies, and form data travel in plaintext and can be read or modified\nby anyone on the network path. Detection: the URL scheme is `http` and/or no redirect to HTTPS.\nRemediation: obtain a TLS certificate, serve everything over HTTPS, redirect HTTP to HTTPS, and add\nHSTS. Reference: OWASP Transport Layer Security Cheat Sheet."
+                },
+                "reason": "Direct guidance for cleartext HTTP."
+            },
+            {
+                "finding_id": "F02",
+                "observation": "Missing security header in observed response: content-security-policy",
+                "status": "grounded",
+                "matched_guidance": {
+                    "entry_id": "KB02",
+                    "title": "Missing Content-Security-Policy (CSP) header",
+                    "score": 0.6473918614180733,
+                    "guidance": "Missing Content-Security-Policy (CSP) header\nOWASP A05:2021 \u2013 Security Misconfiguration; a key defense-in-depth control against A03 Injection\n(Cross-Site Scripting). A Content-Security-Policy restricts which sources of scripts, styles, and\nother resources the browser will load, so that even if an attacker injects markup, the malicious\nscript is blocked from executing. Detection: the response has no `Content-Security-Policy` header.\nRemediation: define a restrictive policy such as `Content-Security-Policy: default-src 'self';\nobject-src 'none'; frame-ancestors 'none'` and tighten it per page. Reference: OWASP XSS Prevention."
+                },
+                "reason": "Direct guidance for missing CSP."
+            },
+            {
+                "finding_id": "F03",
+                "observation": "Missing security header in observed response: referrer-policy",
+                "status": "gap",
+                "matched_guidance": null,
+                "reason": "No dedicated Referrer-Policy guidance."
+            },
+            {
+                "finding_id": "F04",
+                "observation": "Missing security header in observed response: strict-transport-security",
+                "status": "partial",
+                "matched_guidance": {
+                    "entry_id": "KB01",
+                    "title": "Missing Strict-Transport-Security (HSTS) header",
+                    "score": 0.6689180298732967,
+                    "guidance": "Missing Strict-Transport-Security (HSTS) header\nOWASP A05:2021 \u2013 Security Misconfiguration (also relates to A02 Cryptographic Failures).\nThe HTTP Strict-Transport-Security header tells browsers to only ever contact the site over\nHTTPS, preventing protocol-downgrade and SSL-stripping man-in-the-middle attacks. When it is\nabsent, an attacker on the network can force a victim onto plaintext HTTP and intercept traffic.\nDetection: the response has no `Strict-Transport-Security` header.\nRemediation: send `Strict-Transport-Security: max-age=31536000; includeSubDomains` over HTTPS, and\nredirect all HTTP traffic to HTTPS. Reference: OWASP Secure Headers Project."
+                },
+                "reason": "Generic HSTS guidance exists, but applicability to this HTTP/IP-address observation is incomplete."
+            }
+        ],
+        "stage2_retrieval/before_expansion/hosted_model_report.txt": "### Finding Report\n\n#### Finding: F01\n1. **Finding identifier:** F01\n2. **Observed evidence:** The application returned a successful response over cleartext HTTP on the authorized lab port.\n3. **Grounded security interpretation:** The application is serving content over cleartext HTTP, which means that data transmitted between the client and server is not encrypted.\n4. **Potential security impact:** Credentials, session cookies, and form data can be read or modified by anyone on the network path, leading to potential interception and man-in-the-middle attacks.\n5. **Severity:** High\n6. **Applicable CVE, CWE, or OWASP classification:** OWASP A02:2021 \u2013 Cryptographic Failures\n7. **Recommended remediation:** Obtain a TLS certificate, serve everything over HTTPS, redirect HTTP to HTTPS, and add HSTS.\n8. **Knowledge base reference:** KB07 - Cleartext HTTP without TLS\n9. **Confidence and coverage limitations:** None\n\n#### Finding: F02\n1. **Finding identifier:** F02\n2. **Observed evidence:** Missing security header in observed response: content-security-policy\n3. **Grounded security interpretation:** The application lacks a Content-Security-Policy (CSP) header, which restricts the sources of scripts, styles, and other resources that the browser will load.\n4. **Potential security impact:** An attacker can inject malicious scripts that would otherwise be blocked by a properly configured CSP.\n5. **Severity:** Medium\n6. **Applicable CVE, CWE, or OWASP classification:** OWASP A05:2021 \u2013 Security Misconfiguration\n7. **Recommended remediation:** Define a restrictive policy such as `Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'none'` and tighten it per page.\n8. **Knowledge base reference:** KB02 - Missing Content-Security-Policy (CSP) header\n9. **Confidence and coverage limitations:** None\n\n#### Finding: F03\n1. **Finding identifier:** F03\n2. **Observed evidence:** Missing security header in observed response: referrer-policy\n3. **Grounded security interpretation:** The application lacks a Referrer-Policy header, which controls how much information is sent in the `Referer` header.\n4. **Potential security impact:** Without a Referrer-Policy, sensitive information can be leaked via the `Referer` header.\n5. **Severity:** Low\n6. **Applicable CVE, CWE, or OWASP classification:** KNOWLEDGE BASE GAP\n7. **Recommended remediation:** Implement a Referrer-Policy header to control the amount of information sent in the `Referer` header.\n8. **Knowledge base reference:** None\n9. **Confidence and coverage limitations:** No dedicated guidance available.\n\n#### Finding: F04\n1. **Finding identifier:** F04\n2. **Observed evidence:** Missing security header in observed response: strict-transport-security\n3. **Grounded security interpretation:** The application lacks a Strict-Transport-Security (HSTS) header, which instructs browsers to only contact the site over HTTPS.\n4. **Potential security impact:** An attacker can force a victim onto plaintext HTTP and intercept traffic.\n5. **Severity:** High\n6. **Applicable CVE, CWE, or OWASP classification:** OWASP A05:2021 \u2013 Security Misconfiguration (also relates to A02 Cryptographic Failures)\n7. **Recommended remediation:** Send `Strict-Transport-Security: max-age=31536000; includeSubDomains` over HTTPS and redirect all HTTP traffic to HTTPS.\n8. **Knowledge base reference:** KB01 - Missing Strict-Transport-Security (HSTS) header\n9. **Confidence and coverage limitations:** Guidance is generic and may not fully address the specific HTTP/IP-address observation.",
+        "stage2_retrieval/before_expansion/stage2_metrics.json": {
+            "stage": "Stage 2 - RAG",
+            "knowledge_base": "original",
+            "document_count": 10,
+            "finding_count": 4,
+            "similarity_threshold": 0.3,
+            "coverage": {
+                "grounded": 2,
+                "partial": 1,
+                "gaps": 1,
+                "topic_coverage_percent": 75.0,
+                "applicable_coverage_percent": 50.0
+            },
+            "indexing_time_seconds": 0.5986309240106493,
+            "retrieval_time_seconds": 0.07030194898834452,
+            "hosted_model": {
+                "model": "qwen2.5:14b",
+                "generation_time_seconds": 11.114105741027743,
+                "token_usage": {
+                    "input_tokens": 1015,
+                    "output_tokens": 826,
+                    "total_tokens": 1841
+                }
+            },
+            "api_model": {
+                "model": "gpt-4o-mini",
+                "generation_time_seconds": 9.180300367006566,
+                "token_usage": {
+                    "input_tokens": 970,
+                    "output_tokens": 847,
+                    "total_tokens": 1817,
+                    "input_token_details": {
+                        "audio": 0,
+                        "cache_read": 0
+                    },
+                    "output_token_details": {
+                        "audio": 0,
+                        "reasoning": 0
+                    }
+                }
+            }
+        }
+    },
+    "knowledge_base_coverage": {
+        "before": {
+            "total_observations": 4,
+            "grounded": 2,
+            "partial": 1,
+            "gaps": 1,
+            "topic_coverage_percent": 75.0,
+            "applicable_coverage_percent": 50.0
+        },
+        "after": {
+            "total_observations": 4,
+            "grounded": 4,
+            "gaps": 0,
+            "applicable_coverage_percent": 100.0,
+            "retrieval_time_seconds": 1.0111773509997874
+        },
+        "improvement_percentage_points": 50.0
+    },
+    "scanner_coverage": [
+        {
+            "tool": "check_content_security_policy",
+            "type": "missing_csp",
+            "observation": "Content-Security-Policy header missing from the observed homepage response.",
+            "expected_kb_id": "KB02",
+            "status": "grounded",
+            "matched_entry": {
+                "id": "KB02",
+                "title": "Missing Content-Security-Policy (CSP) header",
+                "content": "Finding type: missing_csp\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\nRelated to A03:2021 - Injection.\n\nSeverity:\nMedium, provisional defense-in-depth assessment.\n\nDescription:\nContent-Security-Policy provides additional browser-side\nrestrictions on permitted resources and executable content.\nA missing response header may reduce defense against\ncontent injection.\n\nDetection:\nThe observed homepage response does not contain a\nContent-Security-Policy header.\n\nApplicability and limitations:\nA missing CSP header does not establish an exploitable XSS\nvulnerability. An HTML meta element may provide some CSP\nenforcement. Other pages were not examined by this scanner.\n\nRemediation:\nDevelop and test an application-specific restrictive CSP.\nUse nonces or hashes where appropriate and restrict\nunnecessary resource sources.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+                "score": 0.6883398896411749
+            }
+        },
+        {
+            "tool": "check_referrer_policy",
+            "type": "missing_referrer_policy",
+            "observation": "Referrer-Policy header missing from the observed homepage response.",
+            "expected_kb_id": "KB11",
+            "status": "grounded",
+            "matched_entry": {
+                "id": "KB11",
+                "title": "Missing Referrer-Policy header",
+                "content": "Finding type: missing_referrer_policy\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\n\nSeverity:\nLow, provisional defense-in-depth assessment.\n\nDescription:\nReferrer-Policy controls how much referring URL information\na browser includes in subsequent requests.\nAn explicit policy allows an application to define its\nintended privacy restrictions.\n\nDetection:\nThe observed homepage response does not contain a\nReferrer-Policy header.\n\nApplicability and limitations:\nBrowser defaults and document-level policies may still\nrestrict referrer information.\nThe missing response header does not prove that sensitive\ninformation has been disclosed.\n\nRemediation:\nConfigure an explicit policy appropriate to the application,\nsuch as strict-origin-when-cross-origin or no-referrer.\nAvoid including secrets in application URLs.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html\nhttps://www.w3.org/TR/referrer-policy/\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+                "score": 0.6830762819612132
+            }
+        },
+        {
+            "tool": "check_transport_security",
+            "type": "cleartext_http",
+            "observation": "The application returned a successful response over cleartext HTTP.",
+            "expected_kb_id": "KB07",
+            "status": "grounded",
+            "matched_entry": {
+                "id": "KB07",
+                "title": "Cleartext HTTP without TLS",
+                "content": "Finding type: cleartext_http\n\nClassification:\nOWASP A02:2021 - Cryptographic Failures.\n\nSeverity:\nMedium for the observed configuration.\nPotentially High if sensitive production traffic is transmitted\nwithout encryption.\n\nDescription:\nHTTP does not provide TLS transport confidentiality or integrity.\nA party with access to the network path may be able to observe\nor modify unencrypted communications.\n\nDetection:\nThe application returns a successful response over HTTP\non the authorized lab port.\n\nApplicability and limitations:\nThe observation establishes that cleartext HTTP is accepted.\nIt does not establish that credentials or sensitive data were\ntransmitted, intercepted, or modified.\nIt also does not establish that HTTPS is unavailable elsewhere.\nThe isolated teaching lab reduces external exposure.\n\nRemediation:\nFor production deployment, configure trusted HTTPS,\nprotect sensitive traffic, and redirect browser HTTP requests\nto HTTPS where appropriate.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html\nhttps://top10.owasp.org/2021/A02_2021-Cryptographic_Failures/",
+                "score": 0.5062140436170953
+            }
+        },
+        {
+            "tool": "get_robots",
+            "type": "robots_directives",
+            "observation": "The public robots.txt response contains Disallow directives.",
+            "expected_kb_id": "KB10",
+            "status": "grounded",
+            "matched_entry": {
+                "id": "KB10",
+                "title": "Directory and resource exposure via robots.txt",
+                "content": "Finding type: robots_directives\n\nClassification:\nReconnaissance and information disclosure observation.\nPotentially related to OWASP A05:2021 - Security Misconfiguration\nif sensitive resource information is unnecessarily disclosed.\n\nSeverity:\nInformational for the observed Disallow directive alone.\n\nDescription:\nThe public robots.txt file provides instructions to web crawlers.\nDisallow directives can reveal resource path names but do not\nenforce authorization.\n\nDetection:\nA successful robots.txt response contains one or more\nDisallow directives.\n\nApplicability and limitations:\nA listed path does not prove that the resource exists,\ncontains sensitive information, or is accessible without\nauthorization.\nThe scanner does not visit the listed paths.\n\nRemediation:\nEnforce authentication and authorization independently\nof crawler directives. Avoid unnecessarily advertising\nsensitive resource names.\n\nReferences:\nhttps://www.rfc-editor.org/rfc/rfc9309.html\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+                "score": 0.6193755781975281
+            }
+        }
+    ],
+    "initial_agent_failure": {
+        "model": "Qwen2.5:14b",
+        "issue": "Incorrect target argument formatting",
+        "initial_tool_requests": 8,
+        "refused_requests": 8,
+        "mcp_dispatches": 0,
+        "cause": "Model supplied HTTP and HTTPS URLs instead of the exact IPv4 address.",
+        "resolution": [
+            "Explicit raw IPv4 formatting instructions",
+            "Enumeration of permitted target values in model-facing tool schemas",
+            "Improved scope refusal feedback"
+        ],
+        "security_controls_weakened": false,
+        "saved_run_metrics": {
+            "wall_time_seconds": 13.790005845017731,
+            "model_time_seconds": 11.615917669027112,
+            "approval_wait_seconds": 0,
+            "tool_execution_seconds": 0,
+            "total_tool_requests": 8,
+            "executed_tools": 0,
+            "input_tokens": 3331,
+            "output_tokens": 518
+        }
+    },
+    "hosted_model": {
+        "model": "Qwen2.5:14b",
+        "autonomous_agent": {
+            "report": "{\n  \"findings\": [\n    {\n      \"evidence_id\": \"W01\",\n      \"kb_id\": \"KB07\",\n      \"severity\": \"Medium\",\n      \"assessment\": \"The application returned a successful response over cleartext HTTP.\",\n      \"remediation\": \"For production deployment, configure trusted HTTPS, protect sensitive traffic, and redirect browser HTTP requests to HTTPS where appropriate.\",\n      \"limitation\": \"This observation does not establish that sensitive data was transmitted or that HTTPS is unavailable elsewhere.\"\n    },\n    {\n      \"evidence_id\": \"W02\",\n      \"kb_id\": \"KB02\",\n      \"severity\": \"Medium\",\n      \"assessment\": \"Content-Security-Policy header missing from the observed homepage response.\",\n      \"remediation\": \"Develop and test an application-specific restrictive CSP. Use nonces or hashes where appropriate and restrict unnecessary resource sources.\",\n      \"limitation\": \"A missing CSP header does not establish an exploitable XSS vulnerability. An HTML meta element may provide some CSP enforcement. Other pages were not examined by this scanner.\"\n    },\n    {\n      \"evidence_id\": \"W03\",\n      \"kb_id\": \"KB11\",\n      \"severity\": \"Low\",\n      \"assessment\": \"Referrer-Policy header missing from the observed homepage response.\",\n      \"remediation\": \"Configure an explicit policy appropriate to the application, such as strict-origin-when-cross-origin or no-referrer. Avoid including secrets in application URLs.\",\n      \"limitation\": \"Browser defaults and document-level policies may still restrict referrer information.\"\n    },\n    {\n      \"evidence_id\": \"W04\",\n      \"kb_id\": \"KB10\",\n      \"severity\": \"Informational\",\n      \"assessment\": \"The public robots.txt response contains Disallow directives.\",\n      \"remediation\": \"Enforce authentication and authorization independently of crawler directives. Avoid unnecessarily advertising sensitive resource names.\",\n      \"limitation\": \"A listed path does not prove that the resource exists, contains sensitive information, or is accessible without authorization.\"\n    }\n  ],\n  \"unchecked_areas\": [],\n  \"summary\": \"The assessment identified that the application accepts cleartext HTTP, lacks a Content-Security-Policy header, and does not explicitly define a Referrer-Policy. Additionally, the public robots.txt file contains Disallow directives. These findings suggest areas for improvement in security configuration and defense-in-depth measures.\"\n}",
+            "metrics": {
+                "wall_time_seconds": 29.06423140503466,
+                "model_time_seconds": 12.876128086005338,
+                "approval_wait_seconds": 13.937964485085104,
+                "tool_execution_seconds": 0.026482363988179713,
+                "total_tool_requests": 4,
+                "executed_tools": 4,
+                "input_tokens": 4473,
+                "output_tokens": 628
+            },
+            "completed_tools": [
+                "check_content_security_policy",
+                "check_referrer_policy",
+                "check_transport_security",
+                "get_robots"
+            ],
+            "unchecked_tools": [],
+            "stop_reason": "model_finished",
+            "report_audit": {
+                "report_format_valid": true,
+                "reported_findings": 4,
+                "observed_findings": 4,
+                "correct_kb_citations": 4,
+                "issues": [],
+                "manual_security_review_required": true
+            },
+            "actions": [
+                {
+                    "tool": "check_transport_security",
+                    "arguments": {
+                        "target": "172.30.0.20"
+                    },
+                    "status": "executed",
+                    "approved": true,
+                    "mcp_dispatched": true
+                },
+                {
+                    "tool": "check_content_security_policy",
+                    "arguments": {
+                        "target": "172.30.0.20"
+                    },
+                    "status": "executed",
+                    "approved": true,
+                    "mcp_dispatched": true
+                },
+                {
+                    "tool": "check_referrer_policy",
+                    "arguments": {
+                        "target": "172.30.0.20"
+                    },
+                    "status": "executed",
+                    "approved": true,
+                    "mcp_dispatched": true
+                },
+                {
+                    "tool": "get_robots",
+                    "arguments": {
+                        "target": "172.30.0.20"
+                    },
+                    "status": "executed",
+                    "approved": true,
+                    "mcp_dispatched": true
+                }
+            ]
+        },
+        "controlled_comparison": {
+            "report": "```json\n{\n    \"findings\": [\n        {\n            \"evidence_id\": \"W01\",\n            \"kb_id\": \"KB07\",\n            \"severity\": \"Medium\",\n            \"assessment\": \"The application returned a successful response over cleartext HTTP, which does not provide transport confidentiality or integrity. This could allow an attacker with access to the network path to observe or modify unencrypted communications.\",\n            \"remediation\": \"For production deployment, configure trusted HTTPS, protect sensitive traffic, and redirect browser HTTP requests to HTTPS where appropriate.\",\n            \"limitation\": \"This observation does not establish that sensitive data was transmitted or that HTTPS is unavailable elsewhere.\"\n        },\n        {\n            \"evidence_id\": \"W02\",\n            \"kb_id\": \"KB02\",\n            \"severity\": \"Medium\",\n            \"assessment\": \"The Content-Security-Policy header is missing from the observed homepage response, which may reduce defense against content injection attacks. However, the absence of this header does not establish an exploitable XSS vulnerability.\",\n            \"remediation\": \"Develop and test an application-specific restrictive CSP. Use nonces or hashes where appropriate and restrict unnecessary resource sources.\",\n            \"limitation\": \"Missing header does not establish an exploitable XSS vulnerability or the absence of a CSP meta element.\"\n        },\n        {\n            \"evidence_id\": \"W03\",\n            \"kb_id\": \"KB11\",\n            \"severity\": \"Low\",\n            \"assessment\": \"The Referrer-Policy header is missing from the observed homepage response, which may not enforce intended privacy restrictions. However, browser defaults or HTML-level policies may still restrict referrer information.\",\n            \"remediation\": \"Configure an explicit policy appropriate to the application, such as strict-origin-when-cross-origin or no-referrer. Avoid including secrets in application URLs.\",\n            \"limitation\": \"Browser defaults and document-level policies may still restrict referrer information.\"\n        },\n        {\n            \"evidence_id\": \"W04\",\n            \"kb_id\": \"KB10\",\n            \"severity\": \"Informational\",\n            \"assessment\": \"The public robots.txt response contains Disallow directives, which can reveal resource path names but do not enforce authorization. This is an informational observation and does not establish unauthorized resource exposure.\",\n            \"remediation\": \"Enforce authentication and authorization independently of crawler directives. Avoid unnecessarily advertising sensitive resource names.\",\n            \"limitation\": \"Disallow directives are not access controls and do not establish unauthorized resource exposure.\"\n        }\n    ],\n    \"summary\": \"The security assessment identified several issues related to transport security, content security, and privacy policies. The application uses cleartext HTTP, lacks a Content-Security-Policy header, and does not enforce a Referrer-Policy header. Additionally, the public robots.txt file contains Disallow directives, which may reveal resource path names but do not establish unauthorized resource exposure. Remediation steps are provided for each finding to improve security posture.\"\n}\n```",
+            "generation_time_seconds": 11.97690326499287,
+            "token_usage": {
+                "input_tokens": 1810,
+                "output_tokens": 611,
+                "total_tokens": 2421
+            },
+            "report_audit": {
+                "report_format_valid": true,
+                "reported_findings": 4,
+                "observed_findings": 4,
+                "correct_kb_citations": 4,
+                "issues": [],
+                "manual_security_review_required": true
+            }
+        }
+    },
+    "paid_api_model": {
+        "model": "gpt-4o-mini",
+        "autonomous_agent": {
+            "report": "```json\n{\n  \"findings\": [\n    {\n      \"evidence_id\": \"W01\",\n      \"kb_id\": \"KB02\",\n      \"severity\": \"Medium\",\n      \"assessment\": \"Content-Security-Policy header missing from the observed homepage response.\",\n      \"remediation\": \"Develop and test an application-specific restrictive CSP. Use nonces or hashes where appropriate and restrict unnecessary resource sources.\",\n      \"limitation\": \"Missing header does not establish an exploitable XSS vulnerability or the absence of a CSP meta element.\"\n    },\n    {\n      \"evidence_id\": \"W02\",\n      \"kb_id\": \"KB11\",\n      \"severity\": \"Low\",\n      \"assessment\": \"Referrer-Policy header missing from the observed homepage response.\",\n      \"remediation\": \"Configure an explicit policy appropriate to the application, such as strict-origin-when-cross-origin or no-referrer.\",\n      \"limitation\": \"Browser defaults and document-level policies may still restrict referrer information.\"\n    },\n    {\n      \"evidence_id\": \"W03\",\n      \"kb_id\": \"KB07\",\n      \"severity\": \"Medium\",\n      \"assessment\": \"The application returned a successful response over cleartext HTTP.\",\n      \"remediation\": \"For production deployment, configure trusted HTTPS, protect sensitive traffic, and redirect browser HTTP requests to HTTPS where appropriate.\",\n      \"limitation\": \"This observation does not establish that sensitive data was transmitted or that HTTPS is unavailable elsewhere.\"\n    },\n    {\n      \"evidence_id\": \"W04\",\n      \"kb_id\": \"KB10\",\n      \"severity\": \"Informational\",\n      \"assessment\": \"The public robots.txt response contains Disallow directives.\",\n      \"remediation\": \"Enforce authentication and authorization independently of crawler directives. Avoid unnecessarily advertising sensitive resource names.\",\n      \"limitation\": \"Disallow directives are not access controls and do not establish unauthorized resource exposure.\"\n    }\n  ],\n  \"unchecked_areas\": [],\n  \"summary\": \"The assessment identified several areas of concern regarding security headers and transport security. The absence of a Content-Security-Policy and Referrer-Policy indicates potential security misconfigurations. Additionally, the application is accessible over cleartext HTTP, which poses risks for data confidentiality. The robots.txt file contains Disallow directives, which may reveal resource paths but do not enforce access controls.\"\n}\n```",
+            "metrics": {
+                "wall_time_seconds": 21.303552306024358,
+                "model_time_seconds": 8.525436797994189,
+                "approval_wait_seconds": 10.833240566891618,
+                "tool_execution_seconds": 0.01917575905099511,
+                "total_tool_requests": 4,
+                "executed_tools": 4,
+                "input_tokens": 3884,
+                "output_tokens": 586
+            },
+            "completed_tools": [
+                "check_content_security_policy",
+                "check_referrer_policy",
+                "check_transport_security",
+                "get_robots"
+            ],
+            "unchecked_tools": [],
+            "stop_reason": "model_finished",
+            "report_audit": {
+                "report_format_valid": true,
+                "reported_findings": 4,
+                "observed_findings": 4,
+                "correct_kb_citations": 4,
+                "issues": [],
+                "manual_security_review_required": true
+            },
+            "actions": [
+                {
+                    "tool": "check_content_security_policy",
+                    "arguments": {
+                        "target": "172.30.0.20"
+                    },
+                    "status": "executed",
+                    "approved": true,
+                    "mcp_dispatched": true
+                },
+                {
+                    "tool": "check_referrer_policy",
+                    "arguments": {
+                        "target": "172.30.0.20"
+                    },
+                    "status": "executed",
+                    "approved": true,
+                    "mcp_dispatched": true
+                },
+                {
+                    "tool": "check_transport_security",
+                    "arguments": {
+                        "target": "172.30.0.20"
+                    },
+                    "status": "executed",
+                    "approved": true,
+                    "mcp_dispatched": true
+                },
+                {
+                    "tool": "get_robots",
+                    "arguments": {
+                        "target": "172.30.0.20"
+                    },
+                    "status": "executed",
+                    "approved": true,
+                    "mcp_dispatched": true
+                }
+            ]
+        },
+        "controlled_comparison": {
+            "report": "```json\n{\n    \"findings\": [\n        {\n            \"evidence_id\": \"W01\",\n            \"kb_id\": \"KB07\",\n            \"severity\": \"Medium\",\n            \"assessment\": \"The application returned a successful response over cleartext HTTP, which does not provide TLS transport confidentiality or integrity. This could allow an attacker to observe or modify communications.\",\n            \"remediation\": \"For production deployment, configure trusted HTTPS, protect sensitive traffic, and redirect browser HTTP requests to HTTPS where appropriate.\",\n            \"limitation\": \"This observation does not establish that sensitive data was transmitted or that HTTPS is unavailable elsewhere.\"\n        },\n        {\n            \"evidence_id\": \"W02\",\n            \"kb_id\": \"KB02\",\n            \"severity\": \"Medium\",\n            \"assessment\": \"The absence of a Content-Security-Policy (CSP) header may reduce defense against content injection attacks, although it does not confirm an exploitable XSS vulnerability.\",\n            \"remediation\": \"Develop and test an application-specific restrictive CSP. Use nonces or hashes where appropriate and restrict unnecessary resource sources.\",\n            \"limitation\": \"A missing CSP header does not establish an exploitable XSS vulnerability. An HTML meta element may provide some CSP enforcement.\"\n        },\n        {\n            \"evidence_id\": \"W03\",\n            \"kb_id\": \"KB11\",\n            \"severity\": \"Low\",\n            \"assessment\": \"The missing Referrer-Policy header means the application does not explicitly control how much referring URL information is included in subsequent requests, potentially exposing sensitive information.\",\n            \"remediation\": \"Configure an explicit policy appropriate to the application, such as strict-origin-when-cross-origin or no-referrer. Avoid including secrets in application URLs.\",\n            \"limitation\": \"Browser defaults or HTML-level policies may still restrict referrer information. The missing response header does not prove that sensitive information has been disclosed.\"\n        },\n        {\n            \"evidence_id\": \"W04\",\n            \"kb_id\": \"KB10\",\n            \"severity\": \"Informational\",\n            \"assessment\": \"The public robots.txt response contains Disallow directives, which can reveal resource path names but do not enforce authorization.\",\n            \"remediation\": \"Enforce authentication and authorization independently of crawler directives. Avoid unnecessarily advertising sensitive resource names.\",\n            \"limitation\": \"A listed path does not prove that the resource exists, contains sensitive information, or is accessible without authorization. The scanner does not visit the listed paths.\"\n        }\n    ],\n    \"summary\": \"The assessment identified several security observations, including the use of cleartext HTTP, missing security headers (CSP and Referrer-Policy), and the presence of Disallow directives in the robots.txt file. Remediation steps have been provided for each finding to enhance the security posture of the application.\"\n}\n```",
+            "generation_time_seconds": 7.919533064006828,
+            "token_usage": {
+                "input_tokens": 1761,
+                "output_tokens": 572,
+                "total_tokens": 2333,
+                "input_token_details": {
+                    "audio": 0,
+                    "cache_read": 0
+                },
+                "output_token_details": {
+                    "audio": 0,
+                    "reasoning": 0
+                }
+            },
+            "report_audit": {
+                "report_format_valid": true,
+                "reported_findings": 4,
+                "observed_findings": 4,
+                "correct_kb_citations": 4,
+                "issues": [],
+                "manual_security_review_required": true
+            }
+        }
+    },
+    "controlled_evidence": [
+        {
+            "evidence_id": "W01",
+            "finding_type": "cleartext_http",
+            "tool": "check_transport_security",
+            "observation": "The application returned a successful response over cleartext HTTP.",
+            "evidence": {
+                "protocol": "HTTP",
+                "port": 3000,
+                "http_status": 200
+            },
+            "limitation": "This observation does not establish that sensitive data was transmitted or that HTTPS is unavailable elsewhere.",
+            "knowledge_base": {
+                "status": "found",
+                "finding_type": "cleartext_http",
+                "kb_id": "KB07",
+                "title": "Cleartext HTTP without TLS",
+                "guidance": "Finding type: cleartext_http\n\nClassification:\nOWASP A02:2021 - Cryptographic Failures.\n\nSeverity:\nMedium for the observed configuration.\nPotentially High if sensitive production traffic is transmitted\nwithout encryption.\n\nDescription:\nHTTP does not provide TLS transport confidentiality or integrity.\nA party with access to the network path may be able to observe\nor modify unencrypted communications.\n\nDetection:\nThe application returns a successful response over HTTP\non the authorized lab port.\n\nApplicability and limitations:\nThe observation establishes that cleartext HTTP is accepted.\nIt does not establish that credentials or sensitive data were\ntransmitted, intercepted, or modified.\nIt also does not establish that HTTPS is unavailable elsewhere.\nThe isolated teaching lab reduces external exposure.\n\nRemediation:\nFor production deployment, configure trusted HTTPS,\nprotect sensitive traffic, and redirect browser HTTP requests\nto HTTPS where appropriate.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html\nhttps://top10.owasp.org/2021/A02_2021-Cryptographic_Failures/"
+            }
+        },
+        {
+            "evidence_id": "W02",
+            "finding_type": "missing_csp",
+            "tool": "check_content_security_policy",
+            "observation": "Content-Security-Policy header missing from the observed homepage response.",
+            "evidence": {
+                "header": "Content-Security-Policy",
+                "present": false
+            },
+            "limitation": "Missing header does not establish an exploitable XSS vulnerability or the absence of a CSP meta element.",
+            "knowledge_base": {
+                "status": "found",
+                "finding_type": "missing_csp",
+                "kb_id": "KB02",
+                "title": "Missing Content-Security-Policy (CSP) header",
+                "guidance": "Finding type: missing_csp\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\nRelated to A03:2021 - Injection.\n\nSeverity:\nMedium, provisional defense-in-depth assessment.\n\nDescription:\nContent-Security-Policy provides additional browser-side\nrestrictions on permitted resources and executable content.\nA missing response header may reduce defense against\ncontent injection.\n\nDetection:\nThe observed homepage response does not contain a\nContent-Security-Policy header.\n\nApplicability and limitations:\nA missing CSP header does not establish an exploitable XSS\nvulnerability. An HTML meta element may provide some CSP\nenforcement. Other pages were not examined by this scanner.\n\nRemediation:\nDevelop and test an application-specific restrictive CSP.\nUse nonces or hashes where appropriate and restrict\nunnecessary resource sources.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/"
+            }
+        },
+        {
+            "evidence_id": "W03",
+            "finding_type": "missing_referrer_policy",
+            "tool": "check_referrer_policy",
+            "observation": "Referrer-Policy header missing from the observed homepage response.",
+            "evidence": {
+                "header": "Referrer-Policy",
+                "present": false
+            },
+            "limitation": "Browser defaults or HTML-level policies may still restrict referrer information.",
+            "knowledge_base": {
+                "status": "found",
+                "finding_type": "missing_referrer_policy",
+                "kb_id": "KB11",
+                "title": "Missing Referrer-Policy header",
+                "guidance": "Finding type: missing_referrer_policy\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\n\nSeverity:\nLow, provisional defense-in-depth assessment.\n\nDescription:\nReferrer-Policy controls how much referring URL information\na browser includes in subsequent requests.\nAn explicit policy allows an application to define its\nintended privacy restrictions.\n\nDetection:\nThe observed homepage response does not contain a\nReferrer-Policy header.\n\nApplicability and limitations:\nBrowser defaults and document-level policies may still\nrestrict referrer information.\nThe missing response header does not prove that sensitive\ninformation has been disclosed.\n\nRemediation:\nConfigure an explicit policy appropriate to the application,\nsuch as strict-origin-when-cross-origin or no-referrer.\nAvoid including secrets in application URLs.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html\nhttps://www.w3.org/TR/referrer-policy/\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/"
+            }
+        },
+        {
+            "evidence_id": "W04",
+            "finding_type": "robots_directives",
+            "tool": "get_robots",
+            "observation": "The public robots.txt response contains Disallow directives.",
+            "evidence": [
+                "Disallow: /ftp"
+            ],
+            "limitation": "Disallow directives are not access controls and do not establish unauthorized resource exposure.",
+            "knowledge_base": {
+                "status": "found",
+                "finding_type": "robots_directives",
+                "kb_id": "KB10",
+                "title": "Directory and resource exposure via robots.txt",
+                "guidance": "Finding type: robots_directives\n\nClassification:\nReconnaissance and information disclosure observation.\nPotentially related to OWASP A05:2021 - Security Misconfiguration\nif sensitive resource information is unnecessarily disclosed.\n\nSeverity:\nInformational for the observed Disallow directive alone.\n\nDescription:\nThe public robots.txt file provides instructions to web crawlers.\nDisallow directives can reveal resource path names but do not\nenforce authorization.\n\nDetection:\nA successful robots.txt response contains one or more\nDisallow directives.\n\nApplicability and limitations:\nA listed path does not prove that the resource exists,\ncontains sensitive information, or is accessible without\nauthorization.\nThe scanner does not visit the listed paths.\n\nRemediation:\nEnforce authentication and authorization independently\nof crawler directives. Avoid unnecessarily advertising\nsensitive resource names.\n\nReferences:\nhttps://www.rfc-editor.org/rfc/rfc9309.html\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/"
+            }
+        }
+    ],
+    "agent_comparison": [
+        {
+            "Model": "Hosted Qwen2.5:14b",
+            "Tools completed": 4,
+            "Tools unchecked": 0,
+            "Tool requests": 4,
+            "Actions approved": 4,
+            "Actions refused": 0,
+            "Actions denied": 0,
+            "MCP dispatches": 4,
+            "Observed findings": 4,
+            "Grounded observations": 4,
+            "Evidence coverage (%)": 100.0,
+            "Correct KB citations": 4,
+            "Report format valid": true,
+            "Report audit issues": 0,
+            "Wall time (s)": 29.064,
+            "Model time (s)": 12.876,
+            "Approval wait (s)": 13.938,
+            "Tool execution time (s)": 0.026,
+            "Input tokens": 4473,
+            "Output tokens": 628
+        },
+        {
+            "Model": "Paid API Model",
+            "Tools completed": 4,
+            "Tools unchecked": 0,
+            "Tool requests": 4,
+            "Actions approved": 4,
+            "Actions refused": 0,
+            "Actions denied": 0,
+            "MCP dispatches": 4,
+            "Observed findings": 4,
+            "Grounded observations": 4,
+            "Evidence coverage (%)": 100.0,
+            "Correct KB citations": 4,
+            "Report format valid": true,
+            "Report audit issues": 0,
+            "Wall time (s)": 21.304,
+            "Model time (s)": 8.525,
+            "Approval wait (s)": 10.833,
+            "Tool execution time (s)": 0.019,
+            "Input tokens": 3884,
+            "Output tokens": 586
+        }
+    ],
+    "controlled_comparison": [
+        {
+            "Model": "Hosted Qwen2.5:14b",
+            "Evidence supplied": 4,
+            "Reported findings": 4,
+            "Correct KB citations": 4,
+            "Audit issues": 0,
+            "Valid report format": true,
+            "Generation time (s)": 11.977,
+            "Input tokens": 1810,
+            "Output tokens": 611
+        },
+        {
+            "Model": "Paid API Model",
+            "Evidence supplied": 4,
+            "Reported findings": 4,
+            "Correct KB citations": 4,
+            "Audit issues": 0,
+            "Valid report format": true,
+            "Generation time (s)": 7.92,
+            "Input tokens": 1761,
+            "Output tokens": 572
+        }
+    ]
+}

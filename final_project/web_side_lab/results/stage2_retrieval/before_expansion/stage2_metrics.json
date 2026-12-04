@@ -1,0 +1,42 @@
+{
+    "stage": "Stage 2 - RAG",
+    "knowledge_base": "original",
+    "document_count": 10,
+    "finding_count": 4,
+    "similarity_threshold": 0.3,
+    "coverage": {
+        "grounded": 2,
+        "partial": 1,
+        "gaps": 1,
+        "topic_coverage_percent": 75.0,
+        "applicable_coverage_percent": 50.0
+    },
+    "indexing_time_seconds": 0.5986309240106493,
+    "retrieval_time_seconds": 0.07030194898834452,
+    "hosted_model": {
+        "model": "qwen2.5:14b",
+        "generation_time_seconds": 11.114105741027743,
+        "token_usage": {
+            "input_tokens": 1015,
+            "output_tokens": 826,
+            "total_tokens": 1841
+        }
+    },
+    "api_model": {
+        "model": "gpt-4o-mini",
+        "generation_time_seconds": 9.180300367006566,
+        "token_usage": {
+            "input_tokens": 970,
+            "output_tokens": 847,
+            "total_tokens": 1817,
+            "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+            },
+            "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+            }
+        }
+    }
+}

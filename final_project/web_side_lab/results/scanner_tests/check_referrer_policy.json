@@ -1,0 +1,21 @@
+{
+    "execution_time_seconds": 0.0016877619782462716,
+    "result": {
+        "tool": "check_referrer_policy",
+        "target": "172.30.0.20",
+        "status": "success",
+        "http_status": 200,
+        "header_value": null,
+        "findings": [
+            {
+                "type": "missing_referrer_policy",
+                "observation": "Referrer-Policy header missing from the observed homepage response.",
+                "evidence": {
+                    "header": "Referrer-Policy",
+                    "present": false
+                },
+                "limitation": "Browser defaults or HTML-level policies may still restrict referrer information."
+            }
+        ]
+    }
+}
