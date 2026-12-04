@@ -1,0 +1,33 @@
+{
+    "prompt": "In approximately 100 words, explain the difference between web application reconnaissance, vulnerability identification, and vulnerability exploitation.",
+    "hosted_model": {
+        "model": "qwen2.5:14b",
+        "response": "Web application reconnaissance involves gathering information about a web application's structure, technologies used, and potential entry points without directly attempting to exploit vulnerabilities. This phase is like mapping out the terrain before an attack.\n\nVulnerability identification follows reconnaissance, where specific weaknesses in the web application are pinpointed. This could involve scanning for outdated software, misconfigurations, or insecure coding practices that could be exploited.\n\nVulnerability exploitation is the final phase, where identified weaknesses are actively attacked to gain unauthorized access or cause harm. This phase requires the most technical skill and can lead to data breaches or system compromises.\n\nEach phase builds on the previous one, moving from information gathering to targeted analysis and then to active exploitation.",
+        "execution_time_seconds": 5.5008952069911174,
+        "token_usage": {
+            "input_tokens": 52,
+            "output_tokens": 140,
+            "total_tokens": 192
+        },
+        "data_exposure": "Local Jetstream2 instance"
+    },
+    "api_model": {
+        "model": "gpt-4o-mini",
+        "response": "Web application reconnaissance involves gathering information about a target application to understand its structure, technologies, and potential weaknesses. This phase includes techniques like footprinting and scanning to identify entry points. Vulnerability identification follows, where specific security flaws, such as SQL injection or cross-site scripting, are detected using automated tools or manual testing. Finally, vulnerability exploitation is the process of taking advantage of identified weaknesses to gain unauthorized access or perform malicious actions within the application. This phase demonstrates the practical impact of vulnerabilities, often simulating real-world attacks to assess the application's security posture.",
+        "execution_time_seconds": 3.6901646649930626,
+        "token_usage": {
+            "input_tokens": 28,
+            "output_tokens": 110,
+            "total_tokens": 138,
+            "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+            },
+            "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+            }
+        },
+        "data_exposure": "External OpenAI API"
+    }
+}
