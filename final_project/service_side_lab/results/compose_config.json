@@ -1,0 +1,23 @@
+{
+  "name": "service-evidence-lab",
+  "services": {
+    "demo": {
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "httpd",
+        "-f",
+        "-p",
+        "8080"
+      ],
+      "entrypoint": null,
+      "image": "busybox:1.37",
+      "network_mode": "none",
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "user": "0:0"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "observed_findings": 3,
+  "before": {
+    "covered": [
+      "UID"
+    ],
+    "gaps": [
+      "FILESYSTEM",
+      "IMAGE"
+    ]
+  },
+  "after": {
+    "covered": [
+      "UID",
+      "FILESYSTEM",
+      "IMAGE"
+    ],
+    "gaps": []
+  },
+  "method": "Exact check-ID retrieval with a UID-only baseline over the same evidence."
+}

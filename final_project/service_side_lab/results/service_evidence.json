@@ -1,0 +1,26 @@
+{
+  "kind": "rendered Compose configuration",
+  "service": "demo",
+  "network_mode": "none",
+  "compose_sha256": "5fd00d31053d50eebb0742604cc2a1c382ca85376c4118e8379f0ccdd1e8b03f",
+  "checks": [
+    {
+      "id": "UID",
+      "field": "services.demo.user",
+      "value": "0:0",
+      "status": "finding"
+    },
+    {
+      "id": "FILESYSTEM",
+      "field": "services.demo.read_only",
+      "value": null,
+      "status": "finding"
+    },
+    {
+      "id": "IMAGE",
+      "field": "services.demo.image",
+      "value": "busybox:1.37",
+      "status": "finding"
+    }
+  ]
+}

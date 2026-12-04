@@ -1,0 +1,36 @@
+{
+  "advertised": [
+    "configured_identity",
+    "root_filesystem_setting",
+    "image_reference"
+  ],
+  "outputs": [
+    {
+      "tool": "configured_identity",
+      "evidence": {
+        "id": "UID",
+        "field": "services.demo.user",
+        "value": "0:0",
+        "status": "finding"
+      }
+    },
+    {
+      "tool": "root_filesystem_setting",
+      "evidence": {
+        "id": "FILESYSTEM",
+        "field": "services.demo.read_only",
+        "value": null,
+        "status": "finding"
+      }
+    },
+    {
+      "tool": "image_reference",
+      "evidence": {
+        "id": "IMAGE",
+        "field": "services.demo.image",
+        "value": "busybox:1.37",
+        "status": "finding"
+      }
+    }
+  ]
+}
