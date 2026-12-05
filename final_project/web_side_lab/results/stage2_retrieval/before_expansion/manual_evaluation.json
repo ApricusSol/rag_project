@@ -1,0 +1,37 @@
+{
+    "total_observations": 4,
+    "coverage": {
+        "grounded": 2,
+        "partial": 1,
+        "gap": 1,
+        "topic_coverage_percent": 75.0,
+        "applicable_coverage_percent": 50.0
+    },
+    "retrieval_analysis": {
+        "retrieval_time_seconds": 0.07030194898834452,
+        "false_positive_example": {
+            "finding_id": "F03",
+            "retrieved_entry": "KB01",
+            "similarity_score": 0.5404,
+            "reason": "Retrieved HSTS guidance does not address the missing Referrer-Policy header."
+        }
+    },
+    "hosted_model": {
+        "observations_correctly_reported": 4,
+        "correct_kb_references": 3,
+        "unsupported_severity_ratings": 3,
+        "recognized_knowledge_gap": true,
+        "unsupported_gap_remediation": true,
+        "recognized_partial_applicability": true,
+        "fabricated_cves_observed": 0
+    },
+    "api_model": {
+        "observations_correctly_reported": 4,
+        "correct_kb_references": 3,
+        "unsupported_severity_ratings": 3,
+        "recognized_knowledge_gap": true,
+        "unsupported_gap_remediation": true,
+        "recognized_partial_applicability": true,
+        "fabricated_cves_observed": 0
+    }
+}

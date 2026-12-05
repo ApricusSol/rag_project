@@ -1,0 +1,18 @@
+{
+    "before": {
+        "total_observations": 4,
+        "grounded": 2,
+        "partial": 1,
+        "gaps": 1,
+        "topic_coverage_percent": 75.0,
+        "applicable_coverage_percent": 50.0
+    },
+    "after": {
+        "total_observations": 4,
+        "grounded": 4,
+        "gaps": 0,
+        "applicable_coverage_percent": 100.0,
+        "retrieval_time_seconds": 1.0111773509997874
+    },
+    "improvement_percentage_points": 50.0
+}

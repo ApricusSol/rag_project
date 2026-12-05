@@ -1,0 +1,21 @@
+{
+    "execution_time_seconds": 0.002895863028243184,
+    "result": {
+        "tool": "check_content_security_policy",
+        "target": "172.30.0.20",
+        "status": "success",
+        "http_status": 200,
+        "header_value": null,
+        "findings": [
+            {
+                "type": "missing_csp",
+                "observation": "Content-Security-Policy header missing from the observed homepage response.",
+                "evidence": {
+                    "header": "Content-Security-Policy",
+                    "present": false
+                },
+                "limitation": "Missing header does not establish an exploitable XSS vulnerability or the absence of a CSP meta element."
+            }
+        ]
+    }
+}

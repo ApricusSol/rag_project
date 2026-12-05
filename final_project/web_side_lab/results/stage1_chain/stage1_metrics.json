@@ -1,0 +1,31 @@
+{
+    "stage": "Stage 1 - Chain",
+    "finding_count": 4,
+    "knowledge_retrieval": false,
+    "hosted_model": {
+        "model": "qwen2.5:14b",
+        "execution_time_seconds": 6.463060347014107,
+        "token_usage": {
+            "input_tokens": 239,
+            "output_tokens": 500,
+            "total_tokens": 739
+        }
+    },
+    "api_model": {
+        "model": "gpt-4o-mini",
+        "execution_time_seconds": 6.689707524958067,
+        "token_usage": {
+            "input_tokens": 234,
+            "output_tokens": 500,
+            "total_tokens": 734,
+            "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+            },
+            "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+            }
+        }
+    }
+}

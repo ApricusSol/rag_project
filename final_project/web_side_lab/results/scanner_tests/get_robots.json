@@ -1,0 +1,22 @@
+{
+    "execution_time_seconds": 0.0014879159862175584,
+    "result": {
+        "tool": "get_robots",
+        "target": "172.30.0.20",
+        "status": "success",
+        "http_status": 200,
+        "content_type": "text/plain; charset=utf-8",
+        "response_sample": "User-agent: *\nDisallow: /ftp",
+        "sample_limit_bytes": 4096,
+        "findings": [
+            {
+                "type": "robots_directives",
+                "observation": "The public robots.txt response contains Disallow directives.",
+                "evidence": [
+                    "Disallow: /ftp"
+                ],
+                "limitation": "Disallow directives are not access controls and do not establish unauthorized resource exposure."
+            }
+        ]
+    }
+}

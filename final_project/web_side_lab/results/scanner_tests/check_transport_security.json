@@ -1,0 +1,24 @@
+{
+    "execution_time_seconds": 0.0016526360413990915,
+    "result": {
+        "tool": "check_transport_security",
+        "target": "172.30.0.20",
+        "status": "success",
+        "http_status": 200,
+        "hsts_header_present": false,
+        "hsts_header_value": null,
+        "hsts_limitation": "HSTS applicability cannot be established from an insecure HTTP response accessed through an IP address.",
+        "findings": [
+            {
+                "type": "cleartext_http",
+                "observation": "The application returned a successful response over cleartext HTTP.",
+                "evidence": {
+                    "protocol": "HTTP",
+                    "port": 3000,
+                    "http_status": 200
+                },
+                "limitation": "This observation does not establish that sensitive data was transmitted or that HTTPS is unavailable elsewhere."
+            }
+        ]
+    }
+}

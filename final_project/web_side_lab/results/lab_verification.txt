@@ -1,0 +1,17 @@
+PASS  nmap program on PATH  (/usr/bin/nmap)
+PASS  container service-target running
+PASS  container web-target running
+PASS  no lab container publishes a port
+PASS  172.30.0.10:21 ftp open
+PASS  172.30.0.10:22 ssh open
+PASS  172.30.0.10:23 telnet open
+PASS  172.30.0.10:80 http open
+PASS  172.30.0.10:139 netbios open
+PASS  172.30.0.10:445 smb open
+PASS  172.30.0.10:3306 mysql open
+PASS  172.30.0.10:5432 postgresql open
+PASS  172.30.0.20:3000 juice shop open
+PASS  Ollama has qwen2.5:14b
+PASS  qwen2.5:14b supports tool calling  (completion, tools)
+
+15/15 checks passed.

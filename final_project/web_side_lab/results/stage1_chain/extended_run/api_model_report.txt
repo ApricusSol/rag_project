@@ -1,0 +1,41 @@
+### Finding F01
+1. **Finding Identifier**: F01
+2. **Security Interpretation**: The application is accessible over HTTP, which does not encrypt data in transit.
+3. **Potential Security Impact**: Sensitive information could be intercepted by attackers during transmission, leading to data breaches or man-in-the-middle attacks.
+4. **Estimated Severity**: High
+5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A3: Sensitive Data Exposure
+6. **Recommended Remediation**: Implement HTTPS to encrypt data in transit and redirect all HTTP traffic to HTTPS.
+7. **Confidence and Verification Limitations**: Confidence is high based on the observation of cleartext HTTP. Verification requires testing the application’s response to HTTPS requests.
+
+---
+
+### Finding F02
+1. **Finding Identifier**: F02
+2. **Security Interpretation**: The absence of a Content Security Policy (CSP) header increases the risk of cross-site scripting (XSS) and data injection attacks.
+3. **Potential Security Impact**: Attackers could execute malicious scripts in the context of the user’s session, potentially leading to data theft or session hijacking.
+4. **Estimated Severity**: Medium
+5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A7: Cross-Site Scripting (XSS)
+6. **Recommended Remediation**: Implement a Content Security Policy that defines which sources of content are trusted.
+7. **Confidence and Verification Limitations**: Confidence is moderate based on the absence of the header in the response. Verification requires further testing to confirm the effectiveness of the implemented CSP.
+
+---
+
+### Finding F03
+1. **Finding Identifier**: F03
+2. **Security Interpretation**: The lack of a Referrer-Policy header may expose sensitive information in the HTTP referrer header when navigating away from the site.
+3. **Potential Security Impact**: Sensitive data could be leaked to third-party sites, potentially leading to privacy violations.
+4. **Estimated Severity**: Low to Medium
+5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A6: Security Misconfiguration
+6. **Recommended Remediation**: Implement a Referrer-Policy header to control the amount of referrer information that is passed when navigating away from the site.
+7. **Confidence and Verification Limitations**: Confidence is moderate based on the absence of the header in the response. Verification requires testing to ensure the header is not set elsewhere.
+
+---
+
+### Finding F04
+1. **Finding Identifier**: F04
+2. **Security Interpretation**: The absence of the Strict-Transport-Security (HSTS) header means that the application does not enforce the use of HTTPS for future requests.
+3. **Potential Security Impact**: Users may inadvertently access the application over HTTP, exposing them to man-in-the-middle attacks.
+4. **Estimated Severity**: High
+5. **Applicable CVE, CWE, or OWASP Category**: OWASP Top Ten - A6: Security Misconfiguration
+6. **Recommended Remediation**: Implement the Strict-Transport-Security header to enforce HTTPS and prevent downgrade attacks.
+7. **Confidence and Verification Limitations**: Confidence is high based on the absence of the header in the response. Verification requires testing to confirm that HSTS is not implemented.

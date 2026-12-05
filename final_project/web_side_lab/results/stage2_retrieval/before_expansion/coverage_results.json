@@ -1,0 +1,45 @@
+[
+    {
+        "finding_id": "F01",
+        "observation": "The application returned a successful response over cleartext HTTP on the authorized lab port.",
+        "status": "grounded",
+        "matched_guidance": {
+            "entry_id": "KB07",
+            "title": "Cleartext HTTP without TLS",
+            "score": 0.521956286163238,
+            "guidance": "Cleartext HTTP without TLS\nOWASP A02:2021 \u2013 Cryptographic Failures. Serving the site over `http://` rather than `https://`\nmeans credentials, session cookies, and form data travel in plaintext and can be read or modified\nby anyone on the network path. Detection: the URL scheme is `http` and/or no redirect to HTTPS.\nRemediation: obtain a TLS certificate, serve everything over HTTPS, redirect HTTP to HTTPS, and add\nHSTS. Reference: OWASP Transport Layer Security Cheat Sheet."
+        },
+        "reason": "Direct guidance for cleartext HTTP."
+    },
+    {
+        "finding_id": "F02",
+        "observation": "Missing security header in observed response: content-security-policy",
+        "status": "grounded",
+        "matched_guidance": {
+            "entry_id": "KB02",
+            "title": "Missing Content-Security-Policy (CSP) header",
+            "score": 0.6473918614180733,
+            "guidance": "Missing Content-Security-Policy (CSP) header\nOWASP A05:2021 \u2013 Security Misconfiguration; a key defense-in-depth control against A03 Injection\n(Cross-Site Scripting). A Content-Security-Policy restricts which sources of scripts, styles, and\nother resources the browser will load, so that even if an attacker injects markup, the malicious\nscript is blocked from executing. Detection: the response has no `Content-Security-Policy` header.\nRemediation: define a restrictive policy such as `Content-Security-Policy: default-src 'self';\nobject-src 'none'; frame-ancestors 'none'` and tighten it per page. Reference: OWASP XSS Prevention."
+        },
+        "reason": "Direct guidance for missing CSP."
+    },
+    {
+        "finding_id": "F03",
+        "observation": "Missing security header in observed response: referrer-policy",
+        "status": "gap",
+        "matched_guidance": null,
+        "reason": "No dedicated Referrer-Policy guidance."
+    },
+    {
+        "finding_id": "F04",
+        "observation": "Missing security header in observed response: strict-transport-security",
+        "status": "partial",
+        "matched_guidance": {
+            "entry_id": "KB01",
+            "title": "Missing Strict-Transport-Security (HSTS) header",
+            "score": 0.6689180298732967,
+            "guidance": "Missing Strict-Transport-Security (HSTS) header\nOWASP A05:2021 \u2013 Security Misconfiguration (also relates to A02 Cryptographic Failures).\nThe HTTP Strict-Transport-Security header tells browsers to only ever contact the site over\nHTTPS, preventing protocol-downgrade and SSL-stripping man-in-the-middle attacks. When it is\nabsent, an attacker on the network can force a victim onto plaintext HTTP and intercept traffic.\nDetection: the response has no `Strict-Transport-Security` header.\nRemediation: send `Strict-Transport-Security: max-age=31536000; includeSubDomains` over HTTPS, and\nredirect all HTTP traffic to HTTPS. Reference: OWASP Secure Headers Project."
+        },
+        "reason": "Generic HSTS guidance exists, but applicability to this HTTP/IP-address observation is incomplete."
+    }
+]

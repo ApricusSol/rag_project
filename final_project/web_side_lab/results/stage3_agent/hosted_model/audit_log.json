@@ -1,0 +1,102 @@
+[
+    {
+        "timestamp": "2026-12-04T20:49:19.001364+00:00",
+        "tool": "check_transport_security",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "approved": true,
+        "mcp_dispatched": true,
+        "approval_wait_seconds": 5.5576711390167475,
+        "raw_mcp_response": {
+            "meta": null,
+            "content": [
+                {
+                    "type": "text",
+                    "text": "{\n  \"tool\": \"check_transport_security\",\n  \"target\": \"172.30.0.20\",\n  \"status\": \"success\",\n  \"http_status\": 200,\n  \"hsts_header_present\": false,\n  \"hsts_header_value\": null,\n  \"hsts_limitation\": \"HSTS applicability cannot be established from an insecure HTTP response accessed through an IP address.\",\n  \"findings\": [\n    {\n      \"type\": \"cleartext_http\",\n      \"observation\": \"The application returned a successful response over cleartext HTTP.\",\n      \"evidence\": {\n        \"protocol\": \"HTTP\",\n        \"port\": 3000,\n        \"http_status\": 200\n      },\n      \"limitation\": \"This observation does not establish that sensitive data was transmitted or that HTTPS is unavailable elsewhere.\"\n    }\n  ]\n}",
+                    "annotations": null,
+                    "meta": null
+                }
+            ],
+            "structuredContent": null,
+            "isError": false
+        },
+        "status": "executed",
+        "tool_execution_seconds": 0.009343474986962974
+    },
+    {
+        "timestamp": "2026-12-04T20:49:24.568925+00:00",
+        "tool": "check_content_security_policy",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "approved": true,
+        "mcp_dispatched": true,
+        "approval_wait_seconds": 3.1719992590369657,
+        "raw_mcp_response": {
+            "meta": null,
+            "content": [
+                {
+                    "type": "text",
+                    "text": "{\n  \"tool\": \"check_content_security_policy\",\n  \"target\": \"172.30.0.20\",\n  \"status\": \"success\",\n  \"http_status\": 200,\n  \"header_value\": null,\n  \"findings\": [\n    {\n      \"type\": \"missing_csp\",\n      \"observation\": \"Content-Security-Policy header missing from the observed homepage response.\",\n      \"evidence\": {\n        \"header\": \"Content-Security-Policy\",\n        \"present\": false\n      },\n      \"limitation\": \"Missing header does not establish an exploitable XSS vulnerability or the absence of a CSP meta element.\"\n    }\n  ]\n}",
+                    "annotations": null,
+                    "meta": null
+                }
+            ],
+            "structuredContent": null,
+            "isError": false
+        },
+        "status": "executed",
+        "tool_execution_seconds": 0.0062326230108737946
+    },
+    {
+        "timestamp": "2026-12-04T20:49:27.747758+00:00",
+        "tool": "check_referrer_policy",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "approved": true,
+        "mcp_dispatched": true,
+        "approval_wait_seconds": 2.438068152987398,
+        "raw_mcp_response": {
+            "meta": null,
+            "content": [
+                {
+                    "type": "text",
+                    "text": "{\n  \"tool\": \"check_referrer_policy\",\n  \"target\": \"172.30.0.20\",\n  \"status\": \"success\",\n  \"http_status\": 200,\n  \"header_value\": null,\n  \"findings\": [\n    {\n      \"type\": \"missing_referrer_policy\",\n      \"observation\": \"Referrer-Policy header missing from the observed homepage response.\",\n      \"evidence\": {\n        \"header\": \"Referrer-Policy\",\n        \"present\": false\n      },\n      \"limitation\": \"Browser defaults or HTML-level policies may still restrict referrer information.\"\n    }\n  ]\n}",
+                    "annotations": null,
+                    "meta": null
+                }
+            ],
+            "structuredContent": null,
+            "isError": false
+        },
+        "status": "executed",
+        "tool_execution_seconds": 0.00576586602255702
+    },
+    {
+        "timestamp": "2026-12-04T20:49:30.192175+00:00",
+        "tool": "get_robots",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "approved": true,
+        "mcp_dispatched": true,
+        "approval_wait_seconds": 2.7702259340439923,
+        "raw_mcp_response": {
+            "meta": null,
+            "content": [
+                {
+                    "type": "text",
+                    "text": "{\n  \"tool\": \"get_robots\",\n  \"target\": \"172.30.0.20\",\n  \"status\": \"success\",\n  \"http_status\": 200,\n  \"content_type\": \"text/plain; charset=utf-8\",\n  \"response_sample\": \"User-agent: *\\nDisallow: /ftp\",\n  \"sample_limit_bytes\": 4096,\n  \"findings\": [\n    {\n      \"type\": \"robots_directives\",\n      \"observation\": \"The public robots.txt response contains Disallow directives.\",\n      \"evidence\": [\n        \"Disallow: /ftp\"\n      ],\n      \"limitation\": \"Disallow directives are not access controls and do not establish unauthorized resource exposure.\"\n    }\n  ]\n}",
+                    "annotations": null,
+                    "meta": null
+                }
+            ],
+            "structuredContent": null,
+            "isError": false
+        },
+        "status": "executed",
+        "tool_execution_seconds": 0.005140399967785925
+    }
+]

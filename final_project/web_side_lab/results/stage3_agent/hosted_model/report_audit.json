@@ -1,0 +1,8 @@
+{
+    "report_format_valid": true,
+    "reported_findings": 4,
+    "observed_findings": 4,
+    "correct_kb_citations": 4,
+    "issues": [],
+    "manual_security_review_required": true
+}

@@ -1,0 +1,3 @@
+Model,Evidence supplied,Reported findings,Correct KB citations,Audit issues,Valid report format,Generation time (s),Input tokens,Output tokens
+Hosted Qwen2.5:14b,4,4,4,0,True,11.977,1810,611
+Paid API Model,4,4,4,0,True,7.92,1761,572

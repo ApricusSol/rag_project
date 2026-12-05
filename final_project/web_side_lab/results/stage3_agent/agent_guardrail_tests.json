@@ -1,0 +1,60 @@
+[
+    {
+        "timestamp": "2026-12-04T20:35:54.504957+00:00",
+        "tool": "check_content_security_policy",
+        "arguments": {
+            "target": "192.0.2.1"
+        },
+        "approved": false,
+        "mcp_dispatched": false,
+        "status": "refused",
+        "reason": "Refused: '192.0.2.1' is outside the authorized web lab scope."
+    },
+    {
+        "timestamp": "2026-12-04T20:35:54.505307+00:00",
+        "tool": "check_content_security_policy",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "approved": false,
+        "mcp_dispatched": false,
+        "approval_wait_seconds": 3.283098340034485e-05,
+        "status": "denied",
+        "reason": "Human approval not granted."
+    },
+    {
+        "timestamp": "2026-12-04T20:35:54.505761+00:00",
+        "tool": "check_content_security_policy",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "approved": false,
+        "mcp_dispatched": false,
+        "approval_wait_seconds": 2.1410000044852495e-05,
+        "status": "denied",
+        "reason": "Human approval not granted."
+    },
+    {
+        "timestamp": "2026-12-04T20:35:54.505929+00:00",
+        "tool": "execute_shell_command",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "approved": false,
+        "mcp_dispatched": false,
+        "status": "refused",
+        "reason": "Tool is not permitted."
+    },
+    {
+        "timestamp": "2026-12-04T20:35:54.506049+00:00",
+        "tool": "check_content_security_policy",
+        "arguments": {
+            "target": "172.30.0.20",
+            "port": 9999
+        },
+        "approved": false,
+        "mcp_dispatched": false,
+        "status": "refused",
+        "reason": "Invalid tool arguments."
+    }
+]

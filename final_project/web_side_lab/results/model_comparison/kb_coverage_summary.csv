@@ -1,0 +1,5 @@
+Finding,Before,After,Original similarity,Expanded similarity
+Cleartext HTTP,Grounded,Grounded,0.522,0.6444
+Missing CSP,Grounded,Grounded,0.6474,0.6946
+Missing Referrer-Policy,Gap,Grounded,,0.7536
+Missing HSTS,Partial,Grounded contextual assessment,0.6689,0.5115
