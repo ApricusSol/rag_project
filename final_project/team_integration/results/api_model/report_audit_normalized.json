@@ -1,0 +1,14 @@
+{
+    "report_format_valid": true,
+    "observed_findings": 7,
+    "reported_findings": 7,
+    "verified_findings": 7,
+    "correct_kb_references": 7,
+    "correct_severity_ratings": 7,
+    "expected_source_references": 12,
+    "correct_source_references": 12,
+    "issues": [],
+    "manual_security_review_required": true,
+    "normalization_applied": true,
+    "original_flat_schema_valid": false
+}

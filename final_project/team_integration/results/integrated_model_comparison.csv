@@ -1,0 +1,3 @@
+Model,Completed tools,Unchecked tools,Tool requests,Local evidence dispatches,Network dispatches,Approved network dispatches,Observed findings,Grounded findings,Coverage (%),Correct KB references,Correct severity ratings,Correct source references,Report audit issues,Wall time (s),Model time (s),Human approval time (s),Tool execution time (s),Input tokens,Output tokens,Total tokens
+Qwen2.5:14b,7,0,7,3,4,4,7,7,100.0,7.0,7.0,12.0,0,53.714,36.165,13.643,0.043,8189,2205,10394
+GPT-4o mini,7,0,7,3,4,4,7,7,100.0,,,,1,43.217,25.525,14.114,0.039,7382,2382,9764

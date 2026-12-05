@@ -1,0 +1,11 @@
+{
+    "wall_time_seconds": 53.71356291900156,
+    "model_time_seconds": 36.16475231095683,
+    "approval_wait_seconds": 13.642595687007997,
+    "tool_execution_seconds": 0.04310616210568696,
+    "tool_requests": 7,
+    "completed_tools": 7,
+    "observed_findings": 7,
+    "input_tokens": 8189,
+    "output_tokens": 2205
+}

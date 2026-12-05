@@ -1,0 +1,101 @@
+{
+    "service": [
+        {
+            "name": "configured_identity",
+            "description": "Read the explicitly configured container user and its assessed identity status.",
+            "schema": {
+                "properties": {},
+                "title": "configured_identityArguments",
+                "type": "object"
+            }
+        },
+        {
+            "name": "root_filesystem_setting",
+            "description": "Read the configured root-filesystem write policy and its assessed status.",
+            "schema": {
+                "properties": {},
+                "title": "root_filesystem_settingArguments",
+                "type": "object"
+            }
+        },
+        {
+            "name": "image_reference",
+            "description": "Read the image reference and whether it includes an immutable SHA-256 digest.",
+            "schema": {
+                "properties": {},
+                "title": "image_referenceArguments",
+                "type": "object"
+            }
+        }
+    ],
+    "web": [
+        {
+            "name": "check_content_security_policy",
+            "description": "\n    Examine the Content-Security-Policy response header\n    on the authorized Juice Shop homepage.\n\n    Reports whether the header is present or missing.\n    Does not test or confirm cross-site scripting.\n    ",
+            "schema": {
+                "properties": {
+                    "target": {
+                        "title": "Target",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "target"
+                ],
+                "title": "check_content_security_policyArguments",
+                "type": "object"
+            }
+        },
+        {
+            "name": "check_referrer_policy",
+            "description": "\n    Examine the Referrer-Policy response header on the\n    authorized Juice Shop homepage.\n\n    Reports a missing explicit header without claiming\n    that sensitive referrer information was leaked.\n    ",
+            "schema": {
+                "properties": {
+                    "target": {
+                        "title": "Target",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "target"
+                ],
+                "title": "check_referrer_policyArguments",
+                "type": "object"
+            }
+        },
+        {
+            "name": "check_transport_security",
+            "description": "\n    Check whether the authorized Juice Shop application\n    responds successfully over cleartext HTTP.\n\n    Records HSTS header presence as contextual evidence.\n    Does not claim HTTPS is unavailable or perform\n    TLS downgrade attacks.\n    ",
+            "schema": {
+                "properties": {
+                    "target": {
+                        "title": "Target",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "target"
+                ],
+                "title": "check_transport_securityArguments",
+                "type": "object"
+            }
+        },
+        {
+            "name": "get_robots",
+            "description": "\n    Retrieve the public robots.txt file from the authorized\n    Juice Shop application.\n\n    Reports explicitly listed Disallow directives.\n    Does not visit the listed paths or establish that\n    any listed resources are sensitive or accessible.\n    ",
+            "schema": {
+                "properties": {
+                    "target": {
+                        "title": "Target",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "target"
+                ],
+                "title": "get_robotsArguments",
+                "type": "object"
+            }
+        }
+    ]
+}

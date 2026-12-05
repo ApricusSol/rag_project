@@ -1,0 +1,13 @@
+Partner,Architecture,Model,Inference time (s),Input tokens,Output tokens,Data destination
+Jakob,chain,qwen2.5:14b,132.373,219,398,127.0.0.1:11434
+Jakob,retrieval,qwen2.5:14b,128.635,518,393,127.0.0.1:11434
+Jakob,chain,gpt-4o-mini,7.464,196,577,api.openai.com
+Jakob,retrieval,gpt-4o-mini,8.375,490,677,api.openai.com
+Callie,chain_extended,qwen2.5:14b,9.625692667963449,239,751,Local Ollama
+Callie,chain_extended,gpt-4o-mini,8.41779514303198,234,696,OpenAI API
+Callie,retrieval,qwen2.5:14b,11.114105741027743,1015,826,Local Ollama
+Callie,retrieval,gpt-4o-mini,9.180300367006566,970,847,OpenAI API
+Callie,MCP agent,Qwen2.5:14b,12.876128086005338,4473,628,Local Ollama
+Callie,Controlled report,Qwen2.5:14b,11.97690326499287,1810,611,Local Ollama
+Callie,MCP agent,gpt-4o-mini,8.525436797994189,3884,586,OpenAI API
+Callie,Controlled report,gpt-4o-mini,7.919533064006828,1761,572,OpenAI API

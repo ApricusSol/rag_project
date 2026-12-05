@@ -1,0 +1,8 @@
+Evidence ID,Side,Tool,Observation,KB reference,Grounding,Sources
+S01,service,configured_identity,services.demo.user = 0:0,SVC-UID,grounded,1
+S02,service,root_filesystem_setting,services.demo.read_only = None,SVC-FILESYSTEM,grounded,1
+S03,service,image_reference,services.demo.image = busybox:1.37,SVC-IMAGE,grounded,1
+W01,web,check_transport_security,The application returned a successful response over cleartext HTTP.,WEB-KB07,grounded,2
+W02,web,check_content_security_policy,Content-Security-Policy header missing from the observed homepage response.,WEB-KB02,grounded,2
+W03,web,check_referrer_policy,Referrer-Policy header missing from the observed homepage response.,WEB-KB11,grounded,3
+W04,web,get_robots,The public robots.txt response contains Disallow directives.,WEB-KB10,grounded,2
