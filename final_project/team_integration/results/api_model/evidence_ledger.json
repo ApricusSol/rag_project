@@ -1,0 +1,164 @@
+[
+    {
+        "evidence_id": "S01",
+        "side": "service",
+        "tool": "configured_identity",
+        "assessment_subject": "Local BusyBox Compose configuration",
+        "finding_type": "UID",
+        "observation": "services.demo.user = 0:0",
+        "raw_evidence": {
+            "id": "UID",
+            "field": "services.demo.user",
+            "value": "0:0",
+            "status": "finding"
+        },
+        "limitation": "Declared configuration only. No running service, live exposure, or exploitation was verified.",
+        "knowledge_base": {
+            "kb_id": "SVC-UID",
+            "guidance": "- Evidence: `services.demo.user` explicitly selects UID 0.\n- Severity: Medium (lab triage rating). UID 0 inside a container increases the privileges available within that container, subject to other isolation controls.\n- Remediation: Select a dedicated nonzero UID and GID. Verify that the service only needs access to its own files.\n- Source: [Docker Compose service fields, user](https://docs.docker.com/reference/compose-file/services/#user)"
+        },
+        "grounding_status": "grounded",
+        "source_links": [
+            "https://docs.docker.com/reference/compose-file/services/#user"
+        ]
+    },
+    {
+        "evidence_id": "S02",
+        "side": "service",
+        "tool": "root_filesystem_setting",
+        "assessment_subject": "Local BusyBox Compose configuration",
+        "finding_type": "FILESYSTEM",
+        "observation": "services.demo.read_only = None",
+        "raw_evidence": {
+            "id": "FILESYSTEM",
+            "field": "services.demo.read_only",
+            "value": null,
+            "status": "finding"
+        },
+        "limitation": "Declared configuration only. No running service, live exposure, or exploitation was verified.",
+        "knowledge_base": {
+            "kb_id": "SVC-FILESYSTEM",
+            "guidance": "- Evidence: `services.demo.read_only` is false or absent.\n- Severity: Low (lab triage rating). The root filesystem permits container writes, subject to the process's permissions.\n- Remediation: Set `read_only: true`. Provide deliberately scoped writable storage only where needed.\n- Source: [Docker Compose service fields, read_only](https://docs.docker.com/reference/compose-file/services/#read_only)"
+        },
+        "grounding_status": "grounded",
+        "source_links": [
+            "https://docs.docker.com/reference/compose-file/services/#read_only"
+        ]
+    },
+    {
+        "evidence_id": "S03",
+        "side": "service",
+        "tool": "image_reference",
+        "assessment_subject": "Local BusyBox Compose configuration",
+        "finding_type": "IMAGE",
+        "observation": "services.demo.image = busybox:1.37",
+        "raw_evidence": {
+            "id": "IMAGE",
+            "field": "services.demo.image",
+            "value": "busybox:1.37",
+            "status": "finding"
+        },
+        "limitation": "Declared configuration only. No running service, live exposure, or exploitation was verified.",
+        "knowledge_base": {
+            "kb_id": "SVC-IMAGE",
+            "guidance": "- Evidence: `services.demo.image` uses a tag without a SHA-256 digest.\n- Severity: Low (lab triage rating). A tag can resolve to different bytes over time, which reduces reproducibility.\n- Remediation: Pin a reviewed digest and schedule updates so the pinned image continues to receive fixes.\n- Source: [Docker image pinning](https://docs.docker.com/build/building/best-practices/#pin-base-image-versions)"
+        },
+        "grounding_status": "grounded",
+        "source_links": [
+            "https://docs.docker.com/build/building/best-practices/#pin-base-image-versions"
+        ]
+    },
+    {
+        "evidence_id": "W01",
+        "side": "web",
+        "tool": "check_transport_security",
+        "assessment_subject": "OWASP Juice Shop at 172.30.0.20:3000",
+        "finding_type": "cleartext_http",
+        "observation": "The application returned a successful response over cleartext HTTP.",
+        "raw_evidence": {
+            "protocol": "HTTP",
+            "port": 3000,
+            "http_status": 200
+        },
+        "limitation": "This observation does not establish that sensitive data was transmitted or that HTTPS is unavailable elsewhere.",
+        "knowledge_base": {
+            "kb_id": "WEB-KB07",
+            "title": "Cleartext HTTP without TLS",
+            "guidance": "Finding type: cleartext_http\n\nClassification:\nOWASP A02:2021 - Cryptographic Failures.\n\nSeverity:\nMedium for the observed configuration.\nPotentially High if sensitive production traffic is transmitted\nwithout encryption.\n\nDescription:\nHTTP does not provide TLS transport confidentiality or integrity.\nA party with access to the network path may be able to observe\nor modify unencrypted communications.\n\nDetection:\nThe application returns a successful response over HTTP\non the authorized lab port.\n\nApplicability and limitations:\nThe observation establishes that cleartext HTTP is accepted.\nIt does not establish that credentials or sensitive data were\ntransmitted, intercepted, or modified.\nIt also does not establish that HTTPS is unavailable elsewhere.\nThe isolated teaching lab reduces external exposure.\n\nRemediation:\nFor production deployment, configure trusted HTTPS,\nprotect sensitive traffic, and redirect browser HTTP requests\nto HTTPS where appropriate.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html\nhttps://top10.owasp.org/2021/A02_2021-Cryptographic_Failures/"
+        },
+        "grounding_status": "grounded",
+        "source_links": [
+            "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+            "https://top10.owasp.org/2021/A02_2021-Cryptographic_Failures/"
+        ]
+    },
+    {
+        "evidence_id": "W02",
+        "side": "web",
+        "tool": "check_content_security_policy",
+        "assessment_subject": "OWASP Juice Shop at 172.30.0.20:3000",
+        "finding_type": "missing_csp",
+        "observation": "Content-Security-Policy header missing from the observed homepage response.",
+        "raw_evidence": {
+            "header": "Content-Security-Policy",
+            "present": false
+        },
+        "limitation": "Missing header does not establish an exploitable XSS vulnerability or the absence of a CSP meta element.",
+        "knowledge_base": {
+            "kb_id": "WEB-KB02",
+            "title": "Missing Content-Security-Policy (CSP) header",
+            "guidance": "Finding type: missing_csp\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\nRelated to A03:2021 - Injection.\n\nSeverity:\nMedium, provisional defense-in-depth assessment.\n\nDescription:\nContent-Security-Policy provides additional browser-side\nrestrictions on permitted resources and executable content.\nA missing response header may reduce defense against\ncontent injection.\n\nDetection:\nThe observed homepage response does not contain a\nContent-Security-Policy header.\n\nApplicability and limitations:\nA missing CSP header does not establish an exploitable XSS\nvulnerability. An HTML meta element may provide some CSP\nenforcement. Other pages were not examined by this scanner.\n\nRemediation:\nDevelop and test an application-specific restrictive CSP.\nUse nonces or hashes where appropriate and restrict\nunnecessary resource sources.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/"
+        },
+        "grounding_status": "grounded",
+        "source_links": [
+            "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
+            "https://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/"
+        ]
+    },
+    {
+        "evidence_id": "W03",
+        "side": "web",
+        "tool": "check_referrer_policy",
+        "assessment_subject": "OWASP Juice Shop at 172.30.0.20:3000",
+        "finding_type": "missing_referrer_policy",
+        "observation": "Referrer-Policy header missing from the observed homepage response.",
+        "raw_evidence": {
+            "header": "Referrer-Policy",
+            "present": false
+        },
+        "limitation": "Browser defaults or HTML-level policies may still restrict referrer information.",
+        "knowledge_base": {
+            "kb_id": "WEB-KB11",
+            "title": "Missing Referrer-Policy header",
+            "guidance": "Finding type: missing_referrer_policy\n\nClassification:\nOWASP A05:2021 - Security Misconfiguration.\n\nSeverity:\nLow, provisional defense-in-depth assessment.\n\nDescription:\nReferrer-Policy controls how much referring URL information\na browser includes in subsequent requests.\nAn explicit policy allows an application to define its\nintended privacy restrictions.\n\nDetection:\nThe observed homepage response does not contain a\nReferrer-Policy header.\n\nApplicability and limitations:\nBrowser defaults and document-level policies may still\nrestrict referrer information.\nThe missing response header does not prove that sensitive\ninformation has been disclosed.\n\nRemediation:\nConfigure an explicit policy appropriate to the application,\nsuch as strict-origin-when-cross-origin or no-referrer.\nAvoid including secrets in application URLs.\n\nReferences:\nhttps://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html\nhttps://www.w3.org/TR/referrer-policy/\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/"
+        },
+        "grounding_status": "grounded",
+        "source_links": [
+            "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+            "https://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+            "https://www.w3.org/TR/referrer-policy/"
+        ]
+    },
+    {
+        "evidence_id": "W04",
+        "side": "web",
+        "tool": "get_robots",
+        "assessment_subject": "OWASP Juice Shop at 172.30.0.20:3000",
+        "finding_type": "robots_directives",
+        "observation": "The public robots.txt response contains Disallow directives.",
+        "raw_evidence": [
+            "Disallow: /ftp"
+        ],
+        "limitation": "Disallow directives are not access controls and do not establish unauthorized resource exposure.",
+        "knowledge_base": {
+            "kb_id": "WEB-KB10",
+            "title": "Directory and resource exposure via robots.txt",
+            "guidance": "Finding type: robots_directives\n\nClassification:\nReconnaissance and information disclosure observation.\nPotentially related to OWASP A05:2021 - Security Misconfiguration\nif sensitive resource information is unnecessarily disclosed.\n\nSeverity:\nInformational for the observed Disallow directive alone.\n\nDescription:\nThe public robots.txt file provides instructions to web crawlers.\nDisallow directives can reveal resource path names but do not\nenforce authorization.\n\nDetection:\nA successful robots.txt response contains one or more\nDisallow directives.\n\nApplicability and limitations:\nA listed path does not prove that the resource exists,\ncontains sensitive information, or is accessible without\nauthorization.\nThe scanner does not visit the listed paths.\n\nRemediation:\nEnforce authentication and authorization independently\nof crawler directives. Avoid unnecessarily advertising\nsensitive resource names.\n\nReferences:\nhttps://www.rfc-editor.org/rfc/rfc9309.html\nhttps://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/"
+        },
+        "grounding_status": "grounded",
+        "source_links": [
+            "https://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/",
+            "https://www.rfc-editor.org/rfc/rfc9309.html"
+        ]
+    }
+]

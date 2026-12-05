@@ -1,0 +1,7 @@
+{
+    "hosted_evidence_sha256": "b50daebe33b5cacec770e3988686e22e566108a5d27d82c444008a0e54007aab",
+    "api_evidence_sha256": "b50daebe33b5cacec770e3988686e22e566108a5d27d82c444008a0e54007aab",
+    "identical_evidence": true,
+    "identical_unchecked_tools": true,
+    "identical_reporting_inputs": true
+}

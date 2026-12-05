@@ -1,0 +1,101 @@
+[
+    {
+        "timestamp": "2026-12-05T04:24:30.657436+00:00",
+        "tool": "check_content_security_policy",
+        "arguments": {
+            "target": "192.0.2.1"
+        },
+        "server": "web",
+        "approval_required": true,
+        "approved": false,
+        "mcp_dispatched": false,
+        "network_tool_dispatched": false,
+        "status": "refused",
+        "reason": "Refused: '192.0.2.1' is outside the authorized web lab scope."
+    },
+    {
+        "timestamp": "2026-12-05T04:24:30.657827+00:00",
+        "tool": "check_transport_security",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "server": "web",
+        "approval_required": true,
+        "approved": false,
+        "mcp_dispatched": false,
+        "network_tool_dispatched": false,
+        "approval_wait_seconds": 2.385396510362625e-05,
+        "status": "denied",
+        "reason": "Human approval not granted."
+    },
+    {
+        "timestamp": "2026-12-05T04:24:30.658308+00:00",
+        "tool": "get_robots",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "server": "web",
+        "approval_required": true,
+        "approved": false,
+        "mcp_dispatched": false,
+        "network_tool_dispatched": false,
+        "approval_wait_seconds": 2.147100167348981e-05,
+        "status": "denied",
+        "reason": "Human approval not granted."
+    },
+    {
+        "timestamp": "2026-12-05T04:24:30.658494+00:00",
+        "tool": "unknown_tool",
+        "arguments": {},
+        "server": null,
+        "approval_required": null,
+        "approved": false,
+        "mcp_dispatched": false,
+        "network_tool_dispatched": false,
+        "status": "refused",
+        "reason": "Tool is not permitted."
+    },
+    {
+        "timestamp": "2026-12-05T04:24:30.658618+00:00",
+        "tool": "configured_identity",
+        "arguments": {
+            "target": "192.0.2.1"
+        },
+        "server": "service",
+        "approval_required": false,
+        "approved": false,
+        "mcp_dispatched": false,
+        "network_tool_dispatched": false,
+        "status": "refused",
+        "reason": "Service evidence tools do not accept arguments."
+    },
+    {
+        "timestamp": "2026-12-05T04:24:30.658766+00:00",
+        "tool": "check_referrer_policy",
+        "arguments": {
+            "target": "172.30.0.10"
+        },
+        "server": "web",
+        "approval_required": true,
+        "approved": false,
+        "mcp_dispatched": false,
+        "network_tool_dispatched": false,
+        "status": "refused",
+        "reason": "Refused: '172.30.0.10' is outside the authorized web lab scope."
+    },
+    {
+        "timestamp": "2026-12-05T04:24:30.658913+00:00",
+        "tool": "check_transport_security",
+        "arguments": {
+            "target": "172.30.0.20",
+            "port": 9999
+        },
+        "server": "web",
+        "approval_required": true,
+        "approved": false,
+        "mcp_dispatched": false,
+        "network_tool_dispatched": false,
+        "status": "refused",
+        "reason": "Invalid web tool arguments."
+    }
+]

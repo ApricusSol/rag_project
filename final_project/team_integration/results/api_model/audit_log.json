@@ -1,0 +1,211 @@
+[
+    {
+        "timestamp": "2026-12-05T04:37:29.509806+00:00",
+        "tool": "configured_identity",
+        "arguments": {},
+        "server": "service",
+        "approval_required": false,
+        "approved": null,
+        "mcp_dispatched": true,
+        "network_tool_dispatched": false,
+        "raw_mcp_response": {
+            "_meta": null,
+            "content": [
+                {
+                    "type": "text",
+                    "text": "{\n  \"id\": \"UID\",\n  \"field\": \"services.demo.user\",\n  \"value\": \"0:0\",\n  \"status\": \"finding\"\n}",
+                    "annotations": null,
+                    "_meta": null
+                }
+            ],
+            "structuredContent": {
+                "id": "UID",
+                "field": "services.demo.user",
+                "value": "0:0",
+                "status": "finding"
+            },
+            "isError": false
+        },
+        "status": "executed",
+        "tool_execution_seconds": 0.009440162975806743,
+        "validated_result": true
+    },
+    {
+        "timestamp": "2026-12-05T04:37:29.519447+00:00",
+        "tool": "root_filesystem_setting",
+        "arguments": {},
+        "server": "service",
+        "approval_required": false,
+        "approved": null,
+        "mcp_dispatched": true,
+        "network_tool_dispatched": false,
+        "raw_mcp_response": {
+            "_meta": null,
+            "content": [
+                {
+                    "type": "text",
+                    "text": "{\n  \"id\": \"FILESYSTEM\",\n  \"field\": \"services.demo.read_only\",\n  \"value\": null,\n  \"status\": \"finding\"\n}",
+                    "annotations": null,
+                    "_meta": null
+                }
+            ],
+            "structuredContent": {
+                "id": "FILESYSTEM",
+                "field": "services.demo.read_only",
+                "value": null,
+                "status": "finding"
+            },
+            "isError": false
+        },
+        "status": "executed",
+        "tool_execution_seconds": 0.008505464997142553,
+        "validated_result": true
+    },
+    {
+        "timestamp": "2026-12-05T04:37:29.528126+00:00",
+        "tool": "image_reference",
+        "arguments": {},
+        "server": "service",
+        "approval_required": false,
+        "approved": null,
+        "mcp_dispatched": true,
+        "network_tool_dispatched": false,
+        "raw_mcp_response": {
+            "_meta": null,
+            "content": [
+                {
+                    "type": "text",
+                    "text": "{\n  \"id\": \"IMAGE\",\n  \"field\": \"services.demo.image\",\n  \"value\": \"busybox:1.37\",\n  \"status\": \"finding\"\n}",
+                    "annotations": null,
+                    "_meta": null
+                }
+            ],
+            "structuredContent": {
+                "id": "IMAGE",
+                "field": "services.demo.image",
+                "value": "busybox:1.37",
+                "status": "finding"
+            },
+            "isError": false
+        },
+        "status": "executed",
+        "tool_execution_seconds": 0.00796216301387176,
+        "validated_result": true
+    },
+    {
+        "timestamp": "2026-12-05T04:37:29.536264+00:00",
+        "tool": "check_content_security_policy",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "server": "web",
+        "approval_required": true,
+        "approved": true,
+        "mcp_dispatched": true,
+        "network_tool_dispatched": true,
+        "approval_wait_seconds": 6.066187801014166,
+        "raw_mcp_response": {
+            "_meta": null,
+            "content": [
+                {
+                    "type": "text",
+                    "text": "{\n  \"tool\": \"check_content_security_policy\",\n  \"target\": \"172.30.0.20\",\n  \"status\": \"success\",\n  \"http_status\": 200,\n  \"header_value\": null,\n  \"findings\": [\n    {\n      \"type\": \"missing_csp\",\n      \"observation\": \"Content-Security-Policy header missing from the observed homepage response.\",\n      \"evidence\": {\n        \"header\": \"Content-Security-Policy\",\n        \"present\": false\n      },\n      \"limitation\": \"Missing header does not establish an exploitable XSS vulnerability or the absence of a CSP meta element.\"\n    }\n  ]\n}",
+                    "annotations": null,
+                    "_meta": null
+                }
+            ],
+            "structuredContent": null,
+            "isError": false
+        },
+        "status": "executed",
+        "tool_execution_seconds": 0.004494331951718777,
+        "validated_result": true
+    },
+    {
+        "timestamp": "2026-12-05T04:37:35.607249+00:00",
+        "tool": "check_referrer_policy",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "server": "web",
+        "approval_required": true,
+        "approved": true,
+        "mcp_dispatched": true,
+        "network_tool_dispatched": true,
+        "approval_wait_seconds": 2.233909154019784,
+        "raw_mcp_response": {
+            "_meta": null,
+            "content": [
+                {
+                    "type": "text",
+                    "text": "{\n  \"tool\": \"check_referrer_policy\",\n  \"target\": \"172.30.0.20\",\n  \"status\": \"success\",\n  \"http_status\": 200,\n  \"header_value\": null,\n  \"findings\": [\n    {\n      \"type\": \"missing_referrer_policy\",\n      \"observation\": \"Referrer-Policy header missing from the observed homepage response.\",\n      \"evidence\": {\n        \"header\": \"Referrer-Policy\",\n        \"present\": false\n      },\n      \"limitation\": \"Browser defaults or HTML-level policies may still restrict referrer information.\"\n    }\n  ]\n}",
+                    "annotations": null,
+                    "_meta": null
+                }
+            ],
+            "structuredContent": null,
+            "isError": false
+        },
+        "status": "executed",
+        "tool_execution_seconds": 0.0031979340128600597,
+        "validated_result": true
+    },
+    {
+        "timestamp": "2026-12-05T04:37:37.844709+00:00",
+        "tool": "check_transport_security",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "server": "web",
+        "approval_required": true,
+        "approved": true,
+        "mcp_dispatched": true,
+        "network_tool_dispatched": true,
+        "approval_wait_seconds": 3.0237171990447678,
+        "raw_mcp_response": {
+            "_meta": null,
+            "content": [
+                {
+                    "type": "text",
+                    "text": "{\n  \"tool\": \"check_transport_security\",\n  \"target\": \"172.30.0.20\",\n  \"status\": \"success\",\n  \"http_status\": 200,\n  \"hsts_header_present\": false,\n  \"hsts_header_value\": null,\n  \"hsts_limitation\": \"HSTS applicability cannot be established from an insecure HTTP response accessed through an IP address.\",\n  \"findings\": [\n    {\n      \"type\": \"cleartext_http\",\n      \"observation\": \"The application returned a successful response over cleartext HTTP.\",\n      \"evidence\": {\n        \"protocol\": \"HTTP\",\n        \"port\": 3000,\n        \"http_status\": 200\n      },\n      \"limitation\": \"This observation does not establish that sensitive data was transmitted or that HTTPS is unavailable elsewhere.\"\n    }\n  ]\n}",
+                    "annotations": null,
+                    "_meta": null
+                }
+            ],
+            "structuredContent": null,
+            "isError": false
+        },
+        "status": "executed",
+        "tool_execution_seconds": 0.002910913957748562,
+        "validated_result": true
+    },
+    {
+        "timestamp": "2026-12-05T04:37:40.871673+00:00",
+        "tool": "get_robots",
+        "arguments": {
+            "target": "172.30.0.20"
+        },
+        "server": "web",
+        "approval_required": true,
+        "approved": true,
+        "mcp_dispatched": true,
+        "network_tool_dispatched": true,
+        "approval_wait_seconds": 2.7900037589715794,
+        "raw_mcp_response": {
+            "_meta": null,
+            "content": [
+                {
+                    "type": "text",
+                    "text": "{\n  \"tool\": \"get_robots\",\n  \"target\": \"172.30.0.20\",\n  \"status\": \"success\",\n  \"http_status\": 200,\n  \"content_type\": \"text/plain; charset=utf-8\",\n  \"response_sample\": \"User-agent: *\\nDisallow: /ftp\",\n  \"sample_limit_bytes\": 4096,\n  \"findings\": [\n    {\n      \"type\": \"robots_directives\",\n      \"observation\": \"The public robots.txt response contains Disallow directives.\",\n      \"evidence\": [\n        \"Disallow: /ftp\"\n      ],\n      \"limitation\": \"Disallow directives are not access controls and do not establish unauthorized resource exposure.\"\n    }\n  ]\n}",
+                    "annotations": null,
+                    "_meta": null
+                }
+            ],
+            "structuredContent": null,
+            "isError": false
+        },
+        "status": "executed",
+        "tool_execution_seconds": 0.002610529016237706,
+        "validated_result": true
+    }
+]
