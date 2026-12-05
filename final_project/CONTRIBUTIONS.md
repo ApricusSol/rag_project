@@ -139,9 +139,9 @@ By signing below, each team member acknowledges that this document accurately re
 
 **Partner A — Jakob Brown**
 
-Signature: __________________________
+Signature: Jakob Brown
 
-Date: ______________________________
+Date: 12/05/2026
 
 **Partner B — Calista Werner**
 
