@@ -130,8 +130,8 @@ AI-generated security reports are treated as analyst recommendations requiring i
 | Integrated MCP agent implementation | Calista Werner |
 | Integrated model comparison | Calista Werner, using both partners' results |
 | Combined security findings | Both partners' components |
-| Final written report | Both partners — to be completed |
-| Final video demonstration | Both partners — to be completed |
+| Final written report | Both partners |
+| Final video demonstration | Both partners |
 
 ## 6. Contribution Acknowledgment
 
